@@ -37,6 +37,8 @@
     .offline i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; }
     .theme-toggle { border: 1px solid #b8dfc7; background: rgba(255,255,255,.92); color: #176344; border-radius: 99px; padding: 8px 13px; font-weight: 750; transition: transform .2s, background .2s; }
     .theme-toggle:hover { transform: translateY(-2px); background: white; }
+    .fullscreen-toggle { border: 1px solid #b8dfc7; background: rgba(255,255,255,.92); color: #176344; border-radius: 99px; padding: 8px 11px; font-weight: 750; transition: transform .2s, background .2s; }
+    .fullscreen-toggle:hover { transform: translateY(-2px); background: white; }
     .header-actions { display:flex; align-items:center; gap:9px; }
     .hero { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 28px; }
     h1 { font-size: clamp(30px, 5vw, 47px); line-height: 1.03; margin: 0 0 10px; letter-spacing: -.055em; }
@@ -152,7 +154,7 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand"><span class="logo">ä</span> Deutsch Sprint</div>
-      <div class="header-actions"><button class="theme-toggle" id="themeToggle">◐ Gradient</button><div class="offline"><i></i> Works offline</div></div>
+      <div class="header-actions"><button class="fullscreen-toggle" id="fullscreenToggle">⛶ Fullscreen</button><button class="theme-toggle" id="themeToggle">◐ Gradient</button><div class="offline"><i></i> Works offline</div></div>
     </header>
 
     <section id="homeView" class="view active">
@@ -498,6 +500,17 @@
       document.body.classList.toggle("no-gradient");
       localStorage.setItem("deutschTheme", document.body.classList.contains("no-gradient") ? "black" : "gradient");
       updateThemeButton();
+    });
+    $("fullscreenToggle").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) {
+        alert("Fullscreen is not supported in this browser. Try Safari’s Share menu → Add to Home Screen.");
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      $("fullscreenToggle").textContent = document.fullscreenElement ? "⛶ Exit fullscreen" : "⛶ Fullscreen";
     });
     updateThemeButton();
     updateStats();
