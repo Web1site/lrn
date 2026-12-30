@@ -40,6 +40,8 @@
     .fullscreen-toggle { border: 1px solid #b8dfc7; background: rgba(255,255,255,.92); color: #176344; border-radius: 99px; padding: 8px 11px; font-weight: 750; transition: transform .2s, background .2s; }
     .fullscreen-toggle:hover { transform: translateY(-2px); background: white; }
     .header-actions { display:flex; align-items:center; gap:9px; }
+    .zoom-button { width: 34px; height: 34px; border: 1px solid #b8dfc7; background: rgba(255,255,255,.92); color: #176344; border-radius: 10px; font-size: 21px; line-height: 1; font-weight: 800; }
+    .zoom-button:hover { background: white; transform: translateY(-2px); }
     .hero { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 28px; }
     h1 { font-size: clamp(30px, 5vw, 47px); line-height: 1.03; margin: 0 0 10px; letter-spacing: -.055em; }
     .hero p { color: var(--muted); margin: 0; font-size: 16px; }
@@ -61,12 +63,35 @@
     .lesson-card p { margin: 5px 0 0; color: var(--muted); }
     .rule { display: inline-block; margin: 3px 0; padding: 7px 10px; border-radius: 8px; background: var(--lavender); color: #176344; font-weight: 800; }
     .example { margin-top: 9px; padding: 10px 12px; border-left: 3px solid var(--purple); background: #f8fbf9; border-radius: 5px; }
+    .vocab-list { max-width: 850px; margin: 0 auto; }
+    .vocab-group { margin-top: 18px; }
+    .vocab-group h3 { color: white; font-size: 15px; margin: 0 0 10px; letter-spacing: -.01em; }
+    .vocab-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: #ffffff; border: 1px solid #d8ece0; border-radius: 14px; padding: 12px 16px; margin-bottom: 7px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+    .vocab-word { font-weight: 850; font-size: 16px; color: #176344; min-width: 150px; }
+    .vocab-word small { display: block; font-size: 11px; font-weight: 700; color: #5e7180; text-transform: uppercase; }
+    .vocab-meaning { flex: 1; color: #17223c; }
+    .vocab-meaning em { display: block; font-weight: 400; color: #5e7180; font-size: 13px; }
+    @media (max-width: 520px) { .vocab-row { flex-direction: column; align-items: flex-start; gap: 4px; } }
+    .rev-card { background: #ffffff; border: 1px solid #d8ece0; border-radius: 15px; padding: 16px 18px; margin-bottom: 9px; box-shadow: 0 6px 18px rgba(0,0,0,.16); }
+    .rev-num { color: #176344; font-weight: 850; font-size: 12px; }
+    .rev-q { font-weight: 750; font-size: 15px; margin: 6px 0 8px; }
+    .rev-answer { color: #176344; font-weight: 850; }
+    .rev-explain { color: #5e7180; font-size: 13px; margin-top: 4px; }
     .lesson-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
     .mode-buttons { display:flex; gap:8px; flex-wrap:wrap; }
     .mode-buttons button { border: 1px solid #b8dfc7; border-radius: 11px; padding: 10px 13px; color: #176344; background: #f1fbf5; font-weight: 750; }
-    .mode-buttons button:hover { background: #dff5e8; }
+    .mode-buttons button:hover, .mode-buttons button.active { background: #dff5e8; border-color: #69c592; }
     .lesson-actions .start { border: 0; border-radius: 13px; padding: 14px 22px; color: white; background: var(--purple); font-weight: 800; }
     .lesson-actions .start:hover { background: var(--purple-dark); }
+    .subjects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .subject-card { border: 1px solid #b5e2c8; background: #ffffff; border-radius: 22px; padding: 28px 24px; text-align: left; color: var(--ink); box-shadow: 0 12px 32px rgba(4, 45, 28, .2); transition: .2s; }
+    .subject-card:hover { transform: translateY(-6px) scale(1.02); border-color: #69c592; box-shadow: 0 20px 44px rgba(4, 45, 28, .3); }
+    .subject-emoji { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--lavender); font-size: 26px; margin-bottom: 18px; }
+    .subject-card h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.03em; }
+    .subject-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .subject-card strong { display: block; margin-top: 16px; color: #176344; font-size: 12px; }
+    @media (max-width: 900px) { .subjects { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .subjects { grid-template-columns: 1fr; } }
     .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .subject-heading { display:flex; align-items:center; gap:10px; margin: 34px 0 16px; color:white; }
     .subject-heading h2 { margin:0; font-size:20px; letter-spacing:-.03em; }
@@ -92,6 +117,14 @@
     .progress-track { height: 8px; border-radius: 10px; background: #e8e9f1; overflow: hidden; margin-bottom: 32px; }
     .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), #72d39e); border-radius: inherit; transition: width .35s; }
     .question-card { max-width: 840px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 25px; padding: clamp(22px, 5vw, 42px); box-shadow: 0 22px 60px rgba(5, 48, 31, .24); animation: cardIn .4s ease-out; }
+    body.zoom-small .question-card { max-width: 700px; }
+    body.zoom-large .question-card { max-width: 1040px; }
+    body.zoom-small .question { font-size: clamp(18px, 2.5vw, 24px); }
+    body.zoom-large .question { font-size: clamp(25px, 3.5vw, 36px); }
+    body.zoom-large .choice { padding-top: 17px; padding-bottom: 17px; }
+    body.zoom-xlarge .question-card { max-width: 1180px; padding: clamp(30px, 6vw, 58px); }
+    body.zoom-xlarge .question { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.22; }
+    body.zoom-xlarge .choice { padding-top: 20px; padding-bottom: 20px; font-size: 18px; }
     @keyframes cardIn { from { opacity:0; transform:translateY(14px) scale(.985); } to { opacity:1; transform:none; } }
     .q-meta { display: flex; justify-content: space-between; align-items: center; color: var(--purple); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
     .q-number { color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 650; }
@@ -127,6 +160,13 @@
     .result p { color: var(--muted); margin: 0 0 22px; }
     .result-score { display: inline-flex; align-items: baseline; gap: 5px; color: var(--purple); margin-bottom: 23px; }
     .result-score b { font-size: 45px; line-height: 1; }
+    .pod-nav { position: fixed; right: 28px; bottom: 28px; display: flex; gap: 16px; z-index: 20; }
+    .pod-nav-rim { width: 60px; height: 60px; border: 0; padding: 0; border-radius: 50%; background: #123f2e; display: grid; place-items: center; transition: transform .15s; }
+    .pod-nav-btn { width: 44px; height: 44px; border-radius: 50%; background: #2da66f; display: grid; place-items: center; transition: background .15s; }
+    .pod-nav-rim:hover:not(:disabled) { transform: scale(1.07); }
+    .pod-nav-rim:hover:not(:disabled) .pod-nav-btn { background: #218052; }
+    .pod-nav-rim:disabled { opacity: .35; cursor: default; }
+    @media (max-width: 520px) { .pod-nav { right: 12px; bottom: 12px; gap: 10px; } .pod-nav-rim { width: 48px; height: 48px; } .pod-nav-btn { width: 35px; height: 35px; } .pod-nav-btn svg { width: 35px; height: 35px; } }
     .result button { border: 0; border-radius: 12px; padding: 12px 19px; margin: 4px; font-weight: 800; }
     .again { background: var(--purple); color: white; }
     .home { background: var(--lavender); color: var(--purple); }
@@ -148,37 +188,175 @@
       .fill-row .submit { width: 100%; }
       .hint { display: none; }
     }
+    /* ===== Jupiter ED look — same orange palette (orange.css) and layout ===== */
+    body.jupiter { background: #f2f2f2 !important; color: #333; font: 13px/1.45 Arial, Helvetica, sans-serif; }
+    body.jupiter .shell { max-width: 100%; padding: 0 0 40px; }
+    body.jupiter .shell > section:not(.topbar) { max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 28px; padding-right: 28px; }
+    body.jupiter .topbar { background: #474747; color: #fff; margin: 0 0 24px; padding: 8px 20px; border-radius: 0; }
+    body.jupiter .brand { color: #fff; font-weight: 400; letter-spacing: 0; font-size: 18px; }
+    body.jupiter .logo { background: #f39256; color: #fff; border-radius: 0; box-shadow: none; width: 32px; height: 32px; font-size: 17px; }
+    body.jupiter .header-actions button { background: #474747; color: #fff; border: 1px solid #666; border-radius: 0; padding: 6px 12px; font-size: 12px; font-weight: 400; }
+    body.jupiter .header-actions button:hover { background: #f39256; border-color: #f39256; color: #fff; transform: none; }
+    body.jupiter .zoom-button { width: 32px; height: 32px; background: #474747; color: #fff; border: 1px solid #666; border-radius: 0; font-size: 20px; }
+    body.jupiter #jupiterToggle.active { background: #f39256; border-color: #faa76f; }
+    body.jupiter .offline { background: transparent; border: 1px solid #666; color: #f2f2f2; border-radius: 0; font-weight: 400; }
+    body.jupiter .offline i { background: #f39256; }
+    body.jupiter h1 { font-size: 26px; font-weight: 400; letter-spacing: 0; color: #333; }
+    body.jupiter h1, body.jupiter h2, body.jupiter h3 { letter-spacing: 0; }
+    body.jupiter .hero p, body.jupiter .section-title, body.jupiter .lesson-head p, body.jupiter .topic p, body.jupiter .subject-card p, body.jupiter .result p, body.jupiter .rev-explain, body.jupiter .vocab-meaning em, body.jupiter .hint, body.jupiter .q-number, body.jupiter .quiz-label { color: #666; }
+    body.jupiter .section-title { font-size: 17px; font-weight: 700; }
+    body.jupiter .lesson-head h2 { font-size: 22px; font-weight: 400; }
+    body.jupiter .stat, body.jupiter .subject-card, body.jupiter .topic, body.jupiter .lesson-card, body.jupiter .question-card, body.jupiter .result, body.jupiter .rev-card, body.jupiter .vocab-row { background: #fff; border: 1px solid #d9d9d9; border-radius: 4px; box-shadow: none; }
+    body.jupiter .stat b { color: #e57d3c; font-weight: 700; }
+    body.jupiter .stat span { color: #666; }
+    body.jupiter .subject-card:hover, body.jupiter .topic:hover { transform: none; border-color: #f39256; box-shadow: none; }
+    body.jupiter .topic::after { display: none; }
+    body.jupiter .subject-emoji, body.jupiter .topic .emoji { background: #ededed; border-radius: 4px; }
+    body.jupiter .subject-card strong, body.jupiter .topic strong, body.jupiter .back, body.jupiter .quiz-label, body.jupiter .q-meta, body.jupiter .rev-num, body.jupiter .rev-answer, body.jupiter .vocab-word, body.jupiter .result-score, body.jupiter .vocab-group h3 { color: #e57d3c; }
+    body.jupiter .mode-buttons button { background: #ededed; border: 1px solid #bdbdbd; color: #333; border-radius: 4px; font-weight: 400; }
+    body.jupiter .mode-buttons button:hover, body.jupiter .mode-buttons button.active { background: #f39256; border-color: #e57d3c; color: #fff; }
+    body.jupiter .lesson-actions .start, body.jupiter .submit, body.jupiter .next, body.jupiter .result button.again { background: #f39256; color: #fff; border-radius: 4px; font-weight: 400; }
+    body.jupiter .lesson-actions .start:hover, body.jupiter .submit:hover, body.jupiter .next:hover, body.jupiter .result button.again:hover { background: #e57d3c; }
+    body.jupiter .result button.home { background: #ededed; color: #333; border-radius: 4px; }
+    body.jupiter .progress-track { background: #e0e0e0; border-radius: 0; height: 6px; }
+    body.jupiter .progress-fill { background: #f39256; border-radius: 0; }
+    body.jupiter .question { font-size: 20px; font-weight: 400; letter-spacing: 0; color: #333; }
+    body.jupiter .question .blank { border-bottom: 2px solid #f39256; color: #e57d3c; min-width: 70px; }
+    body:not(.jupiter) .choice-handle { display: none; }
+    body.jupiter .choices { display: block; }
+    body.jupiter .choice { flex: none; display: flex; align-items: stretch; width: 100%; min-width: 0; min-height: 35px; margin-bottom: 6px; padding: 0; background: #ededed; border: 0; border-radius: 9px; overflow: hidden; color: #333; font-weight: 400; text-align: left; }
+    body.jupiter .choice-handle { flex: 0 0 20px; display: grid; place-items: center; background: #f08d5c; }
+    body.jupiter .choice-dot { display: block; width: 10px; height: 10px; border-radius: 99px; background: #ffffff; }
+    body.jupiter .choice-text { flex: 1; padding: 8px 12px 8px 8px; }
+    body.jupiter .choice:hover:not(:disabled) { background: #ededed; transform: none; }
+    body.jupiter .choice:hover:not(:disabled) .choice-handle { background: #e57d3c; }
+    body.jupiter .choice.correct { background: #e8f6ea; color: #255c30; }
+    body.jupiter .choice.correct .choice-handle { background: #4aa85c; }
+    body.jupiter .choice.wrong { background: #fdeaea; color: #a33; }
+    body.jupiter .choice.wrong .choice-handle { background: #d9534f; }
+    body.jupiter .fill-row input { background: #fff; border: 1px solid #bdbdbd; border-radius: 4px; color: #333; font-weight: 400; }
+    body.jupiter .fill-row input:focus { border-color: #f39256; box-shadow: 0 0 0 3px #f3925633; }
+    body.jupiter .feedback { border: 1px solid #fab386; border-radius: 4px; }
+    body.jupiter .feedback.good { background: #eef8ee; color: #2b6b3c; }
+    body.jupiter .feedback.bad { background: #fff0ef; color: #a33; }
+    body.jupiter .tips { background: #ffffcc; border: 1px dashed #fab386; border-radius: 4px; color: #333; }
+    body.jupiter .tips b { color: #333; }
+    body.jupiter .rule { background: #f2f2f2; color: #e57d3c; border-radius: 4px; }
+    body.jupiter .example { background: #ffffcc; border-left: 3px solid #f39256; border-radius: 0; }
+    body.jupiter .result h2 { font-size: 25px; font-weight: 400; color: #333; }
+    body.jupiter .vocab-meaning { color: #333; }
+    body.jupiter .subject-heading { color: #333; }
+    body.jupiter .subject-heading span { background: #f39256; color: #fff; border-radius: 0; }
+    body.jupiter .pod-nav-rim { background: #474747; }
+    body.jupiter .pod-nav-btn { background: #f08d5c; }
+    body.jupiter .pod-nav-rim:hover:not(:disabled) .pod-nav-btn { background: #e57d3c; }
+    body.jupiter .pod-nav {
+      position: fixed !important;
+      top: auto !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100%;
+      height: 60px;
+      padding: 0 28px 0 32px;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0;
+      background: #474747;
+      border-top: 1px solid #606060;
+      z-index: 20;
+    }
+    body.jupiter .pod-page {
+      position: absolute;
+      left: 32px;
+      color: #fff;
+      font: 14px Arial, sans-serif;
+      white-space: nowrap;
+    }
+    body.jupiter .pod-nav-rim {
+      width: 60px;
+      height: 60px;
+      background: #474747;
+      border-radius: 50%;
+    }
+    body.jupiter .pod-nav-btn {
+      width: 44px;
+      height: 44px;
+      background: #f08d5c;
+      border-radius: 50%;
+    }
+    body.jupiter .progress-track {
+      position: fixed;
+      left: 120px;
+      right: auto;
+      bottom: 24px;
+      z-index: 21;
+      width: calc(100% - 300px);
+      margin: 0;
+      height: 12px;
+      padding: 2px;
+      background: #333;
+      border: 1px solid #777;
+      border-radius: 6px;
+    }
+    body.jupiter .progress-fill {
+      background: #f08d5c;
+      height: 8px;
+      border-radius: 4px;
+    }
+    body.jupiter .q-meta {
+      color: #e57d3c;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 10px;
+    }
+    body.jupiter .q-number {
+      color: #555;
+    }
+    body.jupiter #quizView {
+      padding-bottom: 88px;
+    }
+    @media (max-width: 520px) {
+      body.jupiter .shell > section:not(.topbar) { padding-left: 12px; padding-right: 12px; }
+      body.jupiter .topbar { padding: 8px 12px; }
+      body.jupiter .pod-nav { height: 60px; padding: 0 8px; }
+      body.jupiter .pod-page { left: 12px; font-size: 12px; }
+      body.jupiter .pod-nav-rim { width: 50px; height: 50px; }
+      body.jupiter .pod-nav-btn { width: 36px; height: 36px; }
+      body.jupiter .pod-nav-btn svg { width: 36px; height: 36px; }
+      body.jupiter .progress-track { left: 120px; right: 150px; bottom: 24px; width: auto; }
+      .zoom-button { width: 30px; height: 30px; }
+    }
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
       <div class="brand"><span class="logo">ä</span> Deutsch Sprint</div>
-      <div class="header-actions"><button class="fullscreen-toggle" id="fullscreenToggle">⛶ Fullscreen</button><button class="theme-toggle" id="themeToggle">◐ Gradient</button><div class="offline"><i></i> Works offline</div></div>
+      <div class="header-actions"><button class="zoom-button" id="zoomOut" title="Zoom out">−</button><button class="zoom-button" id="zoomIn" title="Zoom in">＋</button><button class="jupiter-toggle" id="jupiterToggle">🟠 Jupiter look</button><button class="fullscreen-toggle" id="fullscreenToggle">⛶ Fullscreen</button><button class="theme-toggle" id="themeToggle">◐ Gradient</button><div class="offline"><i></i> Works offline</div></div>
     </header>
 
-    <section id="homeView" class="view active">
+    <section id="startView" class="view active">
       <div class="hero">
-        <div><h1>Ready to level up<br>your German?</h1><p>Practice smart. Understand every mistake. Get better.</p></div>
+        <div><h1>What do you want<br>to practice today?</h1><p>Choose a subject to see your quizzes.</p></div>
         <div class="stats">
           <div class="stat"><b id="totalScore">0</b><span>POINTS</span></div>
           <div class="stat"><b id="bestScore">0%</b><span>BEST ACCURACY</span></div>
         </div>
       </div>
-      <h2 class="section-title">Choose a subject</h2>
-      <div class="topics">
-        <button class="topic" data-topic="praeteritum"><span class="emoji">⏳</span><h3>Präteritum</h3><p>Regular, irregular & modal verbs</p><strong>12 questions →</strong></button>
-        <button class="topic" data-topic="reading"><span class="emoji">📖</span><h3>Schreiben & Lesen</h3><p>Understand texts and write clearly</p><strong>10 questions →</strong></button>
-        <button class="topic" data-topic="connectors"><span class="emoji">🧩</span><h3>Obwohl / Trotzdem</h3><p>Connect ideas with confidence</p><strong>10 questions →</strong></button>
-        <button class="topic" data-topic="mixed"><span class="emoji">⚡</span><h3>Mixed Sprint</h3><p>A little bit of everything</p><strong>12 questions →</strong></button>
+      <h2 class="section-title">Select a subject</h2>
+      <div class="subjects">
+        <button class="subject-card" data-subject="german"><span class="subject-emoji">🇩🇪</span><h3>German</h3><p>Präteritum, Lesen & Schreiben, Obwohl / Trotzdem</p><strong>4 quizzes →</strong></button>
+        <button class="subject-card" data-subject="creative"><span class="subject-emoji">✏️</span><h3>Creative Writing</h3><p>Pronouns, punctuation, clauses & rhetoric</p><strong>4 quizzes →</strong></button>
+        <button class="subject-card" data-subject="english"><span class="subject-emoji">📚</span><h3>English</h3><p>Declaration, A Soldier for the Crown & vocabulary</p><strong>9 quizzes →</strong></button>
+        <button class="subject-card" data-subject="physics"><span class="subject-emoji">🌊</span><h3>Physics</h3><p>W7 CW review — waves, tsunamis &amp; interference</p><strong>40 questions →</strong></button>
       </div>
-      <div class="subject-heading"><span>NEW</span><h2>English Grammar</h2></div>
-      <div class="topics">
-        <button class="topic" data-topic="pronouns"><span class="emoji">👥</span><h3>Pronoun Agreement</h3><p>Match pronouns with their antecedents</p><strong>50 questions →</strong></button>
-        <button class="topic" data-topic="punctuation"><span class="emoji">✍️</span><h3>Commas, Colons & Semicolons</h3><p>Choose the punctuation that fits</p><strong>50 questions →</strong></button>
-        <button class="topic" data-topic="clauses"><span class="emoji">🔎</span><h3>Essential Clauses</h3><p>Essential and non-essential clauses</p><strong>50 questions →</strong></button>
-      </div>
-      <div class="tips"><b>Quick tip:</b> Read the whole sentence first. Look for time words like <b>gestern</b> or a contrast like <b>obwohl</b> before choosing an answer.</div>
+    </section>
+
+    <section id="homeView" class="view">
+      <div class="quiz-head"><button class="back" id="subjectsBack">← All subjects</button><span class="quiz-label" id="subjectLabel"></span></div>
+      <h2 class="section-title" id="topicHeading">Choose a quiz</h2>
+      <div class="topics" id="topicList"></div>
+      <div class="tips"><b>Quick tip:</b> Read the whole sentence first, look for the clue, then choose your answer.</div>
     </section>
 
     <section id="lessonView" class="view">
@@ -186,7 +364,24 @@
         <button class="back" id="lessonBack">← All subjects</button>
         <div class="lesson-head"><h2 id="lessonTitle">Learn the pattern first</h2><p id="lessonIntro"></p></div>
         <div class="lesson-grid" id="lessonCards"></div>
-        <div class="lesson-actions"><div><span class="hint">Choose your practice style:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button></div></div><button class="start" id="startPractice">Start practice →</button></div>
+        <div class="lesson-actions"><div><span class="hint">Choose your practice style:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button><button data-mode="revision">📝 Revision</button></div></div><button class="start" id="startPractice">Start practice →</button></div>
+      </div>
+    </section>
+
+    <section id="vocabView" class="view">
+      <div class="vocab-list">
+        <button class="back" id="vocabBack">← All subjects</button>
+        <div class="lesson-head"><h2 id="vocabTitle">All Vocabulary Words</h2><p>Every word from your vocabulary quizzes, with its meaning and an example. Study this list before starting the quiz.</p></div>
+        <div id="vocabGroups"></div>
+        <div class="lesson-actions"><div><span class="hint">Choose your practice style:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button><button data-mode="revision">📝 Revision</button></div></div><button class="start" id="vocabStartQuiz">Start quiz →</button></div>
+      </div>
+    </section>
+
+    <section id="revisionView" class="view">
+      <div class="vocab-list">
+        <button class="back" id="revisionBack">← Back</button>
+        <div class="lesson-head"><h2 id="revisionTitle">Revision</h2><p>Every question with its correct answer and explanation.</p></div>
+        <div id="revisionList"></div>
       </div>
     </section>
 
@@ -200,6 +395,11 @@
         <div class="feedback" id="feedback"><strong id="feedbackTitle"></strong><span class="explain" id="explanation"></span></div>
         <div class="action-row"><span class="hint">Press <b>Space</b> for next · <b>Enter</b> to submit</span><button class="next" id="nextBtn">Next question&nbsp; →</button></div>
       </article>
+      <div class="pod-nav" id="podNav">
+        <span class="pod-page" id="podPage">p. 1 of 1</span>
+        <button class="pod-nav-rim" id="podPrev" title="Previous question" aria-label="Previous question"><span class="pod-nav-btn"><svg viewBox="0 0 44 44" width="44" height="44"><polyline points="28,8 15,22 28,36" fill="none" stroke="white" stroke-width="8"/></svg></span></button>
+        <button class="pod-nav-rim" id="podNext" title="Next question" aria-label="Next question"><span class="pod-nav-btn"><svg viewBox="0 0 44 44" width="44" height="44"><polyline points="16,8 29,22 16,36" fill="none" stroke="white" stroke-width="8"/></svg></span></button>
+      </div>
     </section>
 
     <section id="resultView" class="view">
@@ -259,17 +459,17 @@
         {q:"Neither the teacher nor the students brought ___ books.",choices:["his","their","her","its"],answer:"their",explain:"The nearer antecedent students is plural, so their matches it."},
         {q:"In “Although Maya was tired, she completed her assignment,” what is the antecedent of she?",choices:["Assignment","Tired","Although","Maya"],answer:"Maya",explain:"The antecedent is the noun that the pronoun refers back to: Maya."},
         {q:"The players forgot ___ uniforms.",type:"fill",answer:"their",acceptable:["their"],explain:"Players is plural, so the correct pronoun is their."},
-        {q:"Everyone in class should complete ___ assignment.",choices:["its","your","our","their"],answer:"his or her",explain:"Everyone is grammatically singular. Use his or her in formal agreement."},
+        {q:"Everyone in class should complete ___ assignment.",choices:["its","your","our","his or her"],answer:"his or her",explain:"Everyone is grammatically singular. Use his or her in formal agreement."},
         {q:"Which sentence has an agreement error?",choices:["The dogs wagged its tails.","The teachers collected their books.","The bird spread its wings.","The children packed their lunches."],answer:"The dogs wagged its tails.",explain:"Dogs is plural, so it should be: The dogs wagged their tails."}
       ],
       punctuation: [
         {q:"Choose the sentence with correct punctuation.",choices:["I bought apples, oranges, and bread.","I bought apples oranges and bread.","I bought apples; oranges; and bread.","I bought: apples, oranges, and bread."],answer:"I bought apples, oranges, and bread.",explain:"Commas separate items in a list."},
         {q:"Use a colon after a complete sentence to introduce a ___",choices:["list or explanation","question only","new subject","verb"],answer:"list or explanation",explain:"A colon points forward to information that explains or lists something."},
         {q:"Choose the correct sentence.",choices:["She had one goal: to win.","She had one goal, to win.","She had one goal; to win.","She had: one goal to win."],answer:"She had one goal: to win.",explain:"The colon introduces the explanation of the goal."},
-        {q:"Join two closely related independent clauses: I studied hard ___ I passed.",choices:[";",";",",",":"],answer:";",explain:"A semicolon can join two closely related complete sentences."},
+        {q:"Join two closely related independent clauses: I studied hard ___ I passed.",choices:[";",",",":","and"],answer:";",explain:"A semicolon can join two closely related complete sentences."},
         {q:"Which punctuation separates three items in a list?",type:"fill",answer:"commas",acceptable:["commas"],explain:"Use commas between items: red, blue, and green."},
         {q:"Choose the correct sentence.",choices:["The test was difficult, but I finished it.","The test was difficult but, I finished it.","The test was difficult; but I finished it.","The test was difficult: but I finished it."],answer:"The test was difficult, but I finished it.",explain:"A comma usually comes before the coordinating conjunction but."},
-        {q:"A semicolon is used between ___",choices:["two related complete sentences","two single words","a subject and verb","every adjective"],answer:"two related complete sentences",explain:"Both sides of a semicolon must be able to stand as sentences."},
+        {q:"A semicolon is used between ___",choices:["two related complete sentences","two single words","a subject and a verb","every adjective"],answer:"two related complete sentences",explain:"Both sides of a semicolon must be able to stand as sentences."},
         {q:"The teacher gave one instruction ___ stay quiet.",type:"fill",answer:":",acceptable:[":"],explain:"A colon introduces the specific instruction that follows."},
         {q:"Choose the correctly punctuated sentence.",choices:["I packed three things: a pen, paper, and a ruler.","I packed three things, a pen paper and a ruler.","I packed three things; a pen, paper, and a ruler.","I packed: three things a pen paper and a ruler."],answer:"I packed three things: a pen, paper, and a ruler.",explain:"The colon introduces the list; commas separate the list items."},
         {q:"Which mark can join “It was late” and “we continued working”?",choices:["a semicolon","a colon only","a comma only","no punctuation"],answer:"a semicolon",explain:"It was late; we continued working. Both sides are complete and closely related."}
@@ -285,9 +485,120 @@
         {q:"Non-essential clauses are separated with ___",type:"fill",answer:"commas",acceptable:["commas"],explain:"Extra information is set off with commas on both sides."},
         {q:"The main purpose of an essential clause is to ___",choices:["introduce an unrelated idea","add details about a known noun","identify exactly which person or thing is meant","give a personal opinion"],answer:"identify exactly which person or thing is meant",explain:"Essential clauses are necessary to identify the noun."},
         {q:"“My brother, who works in a hospital, enjoys his job.” The bold clause is ___",choices:["Non-essential","Essential"],answer:"Non-essential",explain:"The commas show who works in a hospital is extra information, not needed to identify my brother."}
+      ],
+      doiVocab: [
+        {q:"Successful business owners often ______ money in projects that may bring future benefits.",choices:["affect","invest","abdicate","establish"],answer:"invest",explain:"To invest money is to put it into something expecting a future benefit."},
+        {q:"The leaders decided to ______ a new organization to support human rights.",choices:["invest","affect","establish","abdicate"],answer:"establish",explain:"To establish means to set up or create something new."},
+        {q:"The government worked hard to ______ laws that protect citizens' basic rights.",choices:["invest","establish","affect","abdicate"],answer:"establish",explain:"Laws are created or established by a government."},
+        {q:"The ruler chose to ______ his position and allow another person to become king.",choices:["invest","affect","abdicate","establish"],answer:"abdicate",explain:"To abdicate means to formally give up a throne or position of power."},
+        {q:"The king decided to ______ the throne after facing strong pressure from his people.",choices:["invest","abdicate","establish","affect"],answer:"abdicate",explain:"Abdicate the throne = give up the throne."},
+        {q:"Spending too much time on social media can ______ students' academic performance.",choices:["abdicate","establish","affect","invest"],answer:"affect",explain:"To affect means to influence or change something."},
+        {q:"The new government policies may ______ the lives of millions of citizens.",choices:["invest","abdicate","affect","establish"],answer:"affect",explain:"Policies influence people's lives, so affect fits."},
+        {q:"The economic crisis continued to ______ people's ability to find suitable jobs.",choices:["affect","abdicate","invest","establish"],answer:"affect",explain:"A crisis influences or harms people's ability to find jobs: affect."},
+        {q:"The founders worked together to ______ a government based on freedom and equality.",choices:["establish","influence","invest","abandon"],answer:"establish",explain:"To establish a government means to create and set it up."},
+        {q:"Students should ______ their time and effort in developing useful academic skills.",choices:["invest","establish","abdicate","affect"],answer:"invest",explain:"To invest time or effort means to spend it on something valuable for the future."}
+      ],
+      doiRead1: [
+        {q:"Which statement best describes the tone of these paragraphs?",choices:["Humorous and playful.","Serious and accusing.","Excited and celebratory.","Calm and entertaining."],answer:"Serious and accusing.",explain:"The colonists formally accuse the king of abuses, so the tone is serious and accusing."},
+        {q:"Why do the colonists consider the king's actions dangerous?",choices:["His actions encourage the colonists to increase their trade and business","His actions allow the colonists to make their own laws freely.","His actions threaten their rights, freedom, and ability to govern themselves."],answer:"His actions threaten their rights, freedom, and ability to govern themselves.",explain:"The king's actions are described as a threat to colonial rights and self-government."},
+        {q:"According to the text, what rights do all people have?",choices:["The right to vote and serve in the government.","The right to own land and choose their jobs.","The right to life, liberty, and the pursuit of happiness."],answer:"The right to life, liberty, and the pursuit of happiness.",explain:"Jefferson states these as self-evident rights."},
+        {q:"According to paragraph 2, where does the power of government come from?",choices:["The king gives people the power to govern themselves.","The army gives leaders the power to control the people.","The people give government its power and authority."],answer:"The people give government its power and authority.",explain:"Government derives its just powers from the consent of the governed."},
+        {q:"What can readers infer from the repeated complaints against the king?",choices:["The colonists believe the king will solve every problem soon.","The colonists believe the king has treated them unfairly for a long time.","The colonists believe their problems are minor and temporary."],answer:"The colonists believe the king has treated them unfairly for a long time.",explain:"A long list of repeated complaints shows a pattern of unfair treatment."},
+        {q:"What can you infer about the colonists' beliefs about government?",choices:["Government should protect people's rights and freedoms.","Government should control people's personal decisions.","Leaders should have unlimited power over citizens."],answer:"Government should protect people's rights and freedoms.",explain:"The Declaration argues that governments exist to secure rights."},
+        {q:"What is the main purpose of listing many complaints against the king?",choices:["To describe the king's personal life and daily activities.","To explain and support the colonists' decision to separate.","To entertain readers with stories about royal life."],answer:"To explain and support the colonists' decision to separate.",explain:"The complaints build the case for independence."},
+        {q:"What is the main purpose of the Declaration of Independence?",choices:["To explain why the colonies want to increase trade with Britain.","To explain why the colonies want to separate from Britain.","To describe how the colonies want to change their education system."],answer:"To explain why the colonies want to separate from Britain.",explain:"The document justifies the colonies' separation from Britain."},
+        {q:"Why does Jefferson repeatedly use the phrase \"He has\" when describing the king's actions?",choices:["To show that the king has repeatedly improved colonial laws.","To show that the king has repeatedly committed harmful actions.","To show that the king has repeatedly helped the colonies grow."],answer:"To show that the king has repeatedly committed harmful actions.",explain:"The repetition emphasizes a continuing pattern of abuses."},
+        {q:"What can readers infer about the relationship between Britain and the colonies?",choices:["The relationship has become tense because of unfair treatment.","The relationship is peaceful and based on equal political power.","The relationship is improving because the king listens carefully."],answer:"The relationship has become tense because of unfair treatment.",explain:"The complaints and break with Britain show tension and distrust."}
+      ],
+      doiRead2: [
+        {q:"On which date did the Continental Congress adopt the Declaration of Independence?",choices:["August 4, 1776","July 14, 1776","July 4, 1776"],answer:"July 4, 1776",explain:"The Declaration was adopted on July 4, 1776."},
+        {q:"What tone is conveyed in the final paragraphs?",choices:["Relaxed and careless.","Serious and determined.","Uncertain and humorous."],answer:"Serious and determined.",explain:"The final declaration of independence is firm and resolute."},
+        {q:"What does the phrase \"Free and Independent States\" mean in this context?",choices:["The colonies can govern themselves without British control.","The colonies can trade only with British merchants.","The colonies can choose new leaders for the British government."],answer:"The colonies can govern themselves without British control.",explain:"It means the colonies are no longer under British rule."},
+        {q:"Which statement best explains the colonists' attitude toward the king?",choices:["They respect his decisions and want to obey him.","They are disappointed and angry about his actions.","They trust him and want to give him more power."],answer:"They are disappointed and angry about his actions.",explain:"The repeated accusations show anger and disappointment."},
+        {q:"Why is the information about the colonists' petitions important to the argument? (Petitions = formal written requests to an authority)",choices:["It shows that the colonists tried peaceful solutions before separating.","It shows that the colonists never experienced political problems.","It shows that the colonists acted without thinking about their choices."],answer:"It shows that the colonists tried peaceful solutions before separating.",explain:"Mentioning petitions proves they tried to resolve problems peacefully first."},
+        {q:"Which statement best expresses the central idea of the entire Declaration of Independence?",choices:["The colonists explain how Britain helped them establish successful communities.","The colonists want to improve their relationship with Britain through trade and cooperation.","The colonists explain their rights, describe the king's abuses, and justify their decision to become independent."],answer:"The colonists explain their rights, describe the king's abuses, and justify their decision to become independent.",explain:"This covers the document's rights, complaints, and conclusion."},
+        {q:"Which best describes the authors' main purpose?",choices:["To explain why the king deserves greater political authority.","To entertain readers with stories about life in the colonies.","To persuade readers that separation from Britain is deserved."],answer:"To persuade readers that separation from Britain is deserved.",explain:"The Declaration is a persuasive argument for independence."},
+        {q:"What did the colonists do before deciding to separate from Britain?",choices:["They tried to communicate their concerns and seek solutions.","They stopped working and refused to build their communities.","They immediately attacked the king and his government."],answer:"They tried to communicate their concerns and seek solutions.",explain:"They sent petitions and appeals before separating."},
+        {q:"Who was the main author of the Declaration of Independence?",choices:["Benjamin Franklin","George Washington","John Adams","Thomas Jefferson"],answer:"Thomas Jefferson",explain:"Thomas Jefferson was the principal author."},
+        {q:"What decision do the colonists make at the end of the Declaration?",choices:["They declare that the colonies are free and independent states.","They decide to remain under the king's authority.","They decide to ask Britain for more financial support."],answer:"They declare that the colonies are free and independent states.",explain:"The closing resolves that the colonies are free and independent."}
+      ],
+      soldierVocab: [
+        {q:"Despite facing many challenges, she had the ______ to succeed.",choices:["capacity","belatedly","elusive"],answer:"capacity",explain:"Capacity means the ability or skill to do something."},
+        {q:"He ______ apologized after realizing his mistake too late.",choices:["unalienable","belatedly","capacity"],answer:"belatedly",explain:"Belatedly means late or after the expected time."},
+        {q:"Freedom and equality are basic human rights that should be ______.",choices:["elusive","capacity","unalienable"],answer:"unalienable",explain:"Unalienable means unable to be taken away."},
+        {q:"Finding a solution to this difficult problem proved to be ______.",choices:["belatedly","elusive","unalienable"],answer:"elusive",explain:"Elusive means difficult to find or achieve."},
+        {q:"The young girl had the ______ to become a great writer.",choices:["capacity","belatedly","elusive","unalienable"],answer:"capacity",explain:"Capacity means the ability or potential to do something."},
+        {q:"He ______ understood that his decision had been wrong.",choices:["elusive","capacity","belatedly","unalienable"],answer:"belatedly",explain:"Belatedly describes understanding that came too late."},
+        {q:"The Declaration of Independence speaks about people's ______ rights.",choices:["belatedly","unalienable","capacity","elusive"],answer:"unalienable",explain:"Unalienable rights cannot be taken away."},
+        {q:"After years of searching, the missing treasure remained ______.",choices:["capacity","unalienable","belatedly","elusive"],answer:"elusive",explain:"It could not be found, so it remained elusive."},
+        {q:"She has the ______ to overcome difficult challenges.",choices:["capacity","belatedly","elusive"],answer:"capacity",explain:"Capacity is the ability to handle or achieve something."},
+        {q:"The team ______ realized that they had taken the wrong road.",choices:["unalienable","belatedly","elusive","capacity"],answer:"belatedly",explain:"They realized it late, so belatedly fits."},
+        {q:"The right to life is considered an ______ human right.",choices:["elusive","capacity","unalienable","belatedly"],answer:"unalienable",explain:"Unalienable means impossible to surrender or take away."},
+        {q:"For many people, achieving their dreams can sometimes be ______.",choices:["belatedly","capacity","elusive","unalienable"],answer:"elusive",explain:"Dreams can be hard to reach, so elusive fits."}
+      ],
+      soldierRead1: [
+        {q:"What was the main character's situation at the beginning of the story?",choices:["He was a soldier serving in the American army.","He was an enslaved servant in Selby's house.","He was a British officer living in New York.","He was a farmer working on his own land."],answer:"He was an enslaved servant in Selby's house.",explain:"At the start, the narrator is enslaved in Selby's household."},
+        {q:"What does gambling symbolize to the main character?",choices:["The opportunity to earn money through games.","The possibility of controlling his own future.","The desire to compete against his family members."],answer:"The possibility of controlling his own future.",explain:"Gambling gives him a feeling that his future is still open."},
+        {q:"Why does the main character decide to escape with Titus and Caesar?",choices:["He wants to become a respected British soldier.","He wants to gain freedom and escape slavery.","He wants to find a better place to live."],answer:"He wants to gain freedom and escape slavery.",explain:"The escape is motivated by the desire for freedom."},
+        {q:"Why does Titus initially refuse to take his younger sibling?",choices:["He believes the journey will take too long.","He believes his brother is too young to fight.","He believes his brother cannot ride a horse."],answer:"He believes his brother is too young to fight.",explain:"Titus thinks the younger brother is not old enough for the journey and fighting."},
+        {q:"Why do the three characters change their names and appearances?",choices:["To receive higher positions in the British army.","To create new relationships with British officers.","To avoid being recognized by their former master."],answer:"To avoid being recognized by their former master.",explain:"New identities help them escape detection."},
+        {q:"What new identity does the main character choose?",choices:["He chooses the name John Free for himself.","He chooses the name George Liberty for himself.","He chooses the name Alexander Freeman for himself."],answer:"He chooses the name Alexander Freeman for himself.",explain:"He adopts the name Alexander Freeman."},
+        {q:"What does the British promise of \"LIBERTY TO SLAVES\" represent?",choices:["An opportunity for enslaved people to seek freedom.","An opportunity for enslaved people to earn money.","An opportunity for enslaved people to own farms.","An opportunity for enslaved people to lead armies."],answer:"An opportunity for enslaved people to seek freedom.",explain:"The promise offered enslaved people a path to freedom."},
+        {q:"Why does Caesar distrust the Declaration of Independence?",choices:["He believes the American army will lose the war.","He believes its promises may omit Black people.","He believes the American leaders will surrender soon."],answer:"He believes its promises may omit Black people.",explain:"Caesar doubts that its promises will include Black people."},
+        {q:"What happens to Caesar during the attack on his regiment?",choices:["He escapes and returns to his former plantation.","He joins the American army and continues fighting.","He dies during the attack by the Continental Army."],answer:"He dies during the attack by the Continental Army.",explain:"Caesar is killed in the attack."},
+        {q:"Which narrative point of view does the author mainly use?",choices:["First-person point of view using the pronoun \"I.\"","Second-person point of view using the pronoun \"you.\"","Third-person limited point of view using \"he.\"","Third-person omniscient point of view using \"they.\""],answer:"First-person point of view using the pronoun \"I.\"",explain:"The narrator tells the story using first-person pronouns."},
+        {q:"What mainly creates suspense at the beginning of the story?",choices:["The question of whether the gamble paid off","The argument between two generals","The list of battles fought in the war"],answer:"The question of whether the gamble paid off",explain:"The opening asks whether the narrator won the gamble."},
+        {q:"Why does Titus agree to take the narrator with him?",choices:["The narrator has fired a gun before","Caesar says they need another soldier","The narrator threatens to tell on them"],answer:"Caesar says they need another soldier",explain:"Caesar persuades Titus that they need the narrator."},
+        {q:"What does gambling mean to the narrator while enslaved?",choices:["A quick way to become rich and famous","A sense that the future is still open","A family custom learned from the parents"],answer:"A sense that the future is still open",explain:"It represents possibility and hope despite slavery."},
+        {q:"What does Caesar mean when he calls the Declaration \"just words\"?",choices:["He cannot understand its difficult language","He believes Jefferson did not really write it","He doubts its promises include Black people"],answer:"He doubts its promises include Black people",explain:"He is skeptical the declared rights will apply to him."},
+        {q:"Why is the British pass so important to the narrator?",choices:["It offers written proof of being free","It gives the narrator a high army rank","It returns the narrator to the Selby farm"],answer:"It offers written proof of being free",explain:"The pass is official evidence of his freedom."}
+      ],
+      soldierRead2: [
+        {q:"What is the purpose of the question \"But did you win this time?\"",choices:["It warns that the ship will soon sink","It shows the narrator has lost all money","It raises the question of the gamble's result","It proves the narrator wants to go back"],answer:"It raises the question of the gamble's result",explain:"The question makes the reader wonder about the opening gamble."},
+        {q:"Titus immediately agrees to take the narrator without expressing any concerns.",choices:["True","False"],answer:"False",explain:"Titus initially refuses because he worries the narrator is too young."},
+        {q:"What is the main effect of using the second-person point of view throughout the story?",choices:["It allows readers to understand every character's private thoughts.","It creates distance between readers and the narrator's experiences.","It allows readers to experience events through the narrator's perspective."],answer:"It allows readers to experience events through the narrator's perspective.",explain:"Second-person puts the reader inside the narrator's experience."},
+        {q:"Caesar believes that written promises are less important than official documents guaranteeing freedom.",choices:["True","False"],answer:"True",explain:"Caesar distrusts words alone and values official proof of freedom."},
+        {q:"At the end of the story, the narrator decides to return permanently to his original identity.",choices:["True","False"],answer:"False",explain:"He continues toward a free life under his new identity."},
+        {q:"What do we learn about the main character's personality from the beginning of the story?",choices:["He is cautious and avoids risks.","He is adventurous, enjoys taking risks, and likes gambling.","He is determined to gain freedom."],answer:"He is adventurous, enjoys taking risks, and likes gambling.",explain:"His willingness to gamble and escape shows daring and risk-taking."},
+        {q:"Which event happens last in the story's timeline?",choices:["The narrator joins the British camp","The narrator is wounded at Camden","The narrator receives the British pass"],answer:"The narrator receives the British pass",explain:"After being wounded, he receives the pass confirming his freedom."},
+        {q:"How does the story end?",choices:["The narrator hopes to live free in Nova Scotia","The narrator goes back to Selby's farm","The narrator joins Washington's army"],answer:"The narrator hopes to live free in Nova Scotia",explain:"He looks forward to a free life in Nova Scotia."},
+        {q:"What is the main conflict that drives the plot?",choices:["A runaway seeking freedom during a war","Two brothers competing for the master's farm","A servant trying to repay a gambling debt"],answer:"A runaway seeking freedom during a war",explain:"The central struggle is the escape from slavery during the Revolution."},
+        {q:"Why do Titus and Caesar decide to escape?",choices:["because to escape slavery and gain freedom","They want to escape slavery and reach safety behind the British lines."],answer:"They want to escape slavery and reach safety behind the British lines.",explain:"They flee slavery and seek British protection."},
+        {q:"The narrator initially believes that gambling offers possibilities that slavery does not.",choices:["True","False"],answer:"True",explain:"Gambling represents hope and possibility in an otherwise restricted life."},
+        {q:"What does the name \"Alexander Freeman\" suggest about the narrator?",choices:["A wish to be remembered as a general","A wish to copy the master's family name","A wish to begin a new, free identity"],answer:"A wish to begin a new, free identity",explain:"The name literally expresses freedom and a fresh start."},
+        {q:"Why does Caesar distrust the Declaration of Independence?",choices:["He believes its promises will not protect Black people.","He thinks the document supports the British monarchy.","He believes the document will immediately end the war.","He feels the document ignores the American military."],answer:"He believes its promises will not protect Black people.",explain:"Caesar doubts the Declaration's promises apply to him."},
+        {q:"Which statement about the point of view is true?",choices:["The reader hears only the narrator's thoughts","The reader hears every character's thoughts","The reader hears only Titus's thoughts"],answer:"The reader hears only the narrator's thoughts",explain:"The story is told through the narrator's limited perspective."},
+        {q:"Why is the narrator's original name revealed only at the end?",choices:["To show that the narrator has forgotten his childhood identity.","To suggest that the narrator has never understood his family.","To create a surprising twist that changes readers' understanding."],answer:"To create a surprising twist that changes readers' understanding.",explain:"The late reveal reframes his identity and sacrifice."},
+        {q:"The narrator asks, \"A loyalist? A traitor? A man without a country?\" Which feeling does this show?",choices:["Confusion about where they belong","Anger at the ship's crew","Pride in winning the war"],answer:"Confusion about where they belong",explain:"The questions express uncertainty about identity and allegiance."},
+        {q:"What is the most important theme developed throughout the story?",choices:["Family relationships are more important than individual decisions.","Personal freedom often requires difficult choices and sacrifices.","Wealth and education are necessary for achieving independence.","Military victory always brings peace and equal opportunities."],answer:"Personal freedom often requires difficult choices and sacrifices.",explain:"The narrator's risky escape and losses center on the cost of freedom."}
+      ],
+      leanInVocab: [
+        {q:"When asked to lead the team, Mona ______ because she felt unready.",choices:["demurred","internalized","deprived"],answer:"demurred",explain:"To demur is to object or hesitate politely."},
+        {q:"Phones at night can ______ you of sleep.",choices:["internalize","demur","deprive"],answer:"deprive",explain:"To deprive someone of something is to take it away."},
+        {q:"The female players asked for pay ______ with the male players.",choices:["impunity","parity","watershed"],answer:"parity",explain:"Parity means equality, especially in pay or status."},
+        {q:"The manager suggested working on Saturday, but Omar ______.",choices:["deprived","demurred","internalized"],answer:"demurred",explain:"Omar hesitated or objected, so demurred fits."},
+        {q:"Children often ______ the values they see at home.",choices:["demur","internalize","deprive"],answer:"internalize",explain:"To internalize is to absorb or accept beliefs deeply."},
+        {q:"Getting her first job was a ______ in her life.",choices:["parity","impunity","watershed"],answer:"watershed",explain:"A watershed is a turning point or major dividing moment."},
+        {q:"Bullies must not be allowed to act with ______.",choices:["watershed","parity","impunity"],answer:"impunity",explain:"Impunity means freedom from punishment or consequences."},
+        {q:"Drivers broke the speed limit with ______ because there were no police.",choices:["impunity","parity","watershed"],answer:"impunity",explain:"They broke the law without facing punishment: with impunity."},
+        {q:"He tends to ______ his anger, so no one knows he is upset.",choices:["demur","internalize","deprive"],answer:"internalize",explain:"He keeps his feelings inside, so he internalizes them."},
+        {q:"The invention of the internet was a ______ in history.",choices:["impunity","parity","watershed"],answer:"watershed",explain:"It was a major turning point in history."}
+      ],
+      rhetoric: [
+        {q:"Which persuasive appeal focuses on the speaker's credibility and trustworthiness?",choices:["Personification","Ethos","Logos","Pathos"],answer:"Ethos",explain:"Ethos builds trust by showing authority, expertise, or good character."},
+        {q:"“Buy it today, buy it now, buy it before it's gone!” Which device is used?",choices:["Repetition","Ethos","Personification","Logos"],answer:"Repetition",explain:"The phrase buy it is repeated to make the message memorable and urgent."},
+        {q:"“Try our new product today!” Which rhetorical device is used?",choices:["Pathos","Logos","Repetition","Imperative"],answer:"Imperative",explain:"An imperative gives a direct command: Try it today!"},
+        {q:"An advertisement shows a respected doctor recommending a new toothpaste. Which appeal is mainly used?",choices:["Pathos","Logos","Ethos","Repetition"],answer:"Ethos",explain:"A doctor gives authority and credibility, which is ethos."},
+        {q:"What is the main difference between persuasive appeals and rhetorical devices?",choices:["Appeals are only used in speeches, while devices are only used in advertisements.","Appeals use pictures, while devices use facts and statistics.","Appeals focus on why the audience should agree, while devices focus on how the message is expressed."],answer:"Appeals focus on why the audience should agree, while devices focus on how the message is expressed.",explain:"Ethos, pathos, and logos are appeals to credibility, emotion, and logic. Devices are the wording techniques used to deliver them."},
+        {q:"Which persuasive appeal uses facts, statistics, and logical reasoning?",choices:["Hyperbole","Pathos","Logos","Ethos"],answer:"Logos",explain:"Logos persuades with facts, numbers, and logical arguments."},
+        {q:"“Fresh food for fantastic families.” Which rhetorical device is used?",choices:["Repetition","Alliteration","Personification","Hyperbole"],answer:"Alliteration",explain:"The repeated initial f sound in Fresh, food, fantastic, families is alliteration."},
+        {q:"“Why wait for a better future when you can start today?” Which device is used?",choices:["Rhetorical question","Personification","Hyperbole","Alliteration"],answer:"Rhetorical question",explain:"It is a question asked for effect, not for a literal answer."},
+        {q:"An ad shows a lonely animal and asks people to donate. Which appeal is used?",choices:["Ethos","Logos","Alliteration","Pathos"],answer:"Pathos",explain:"The lonely animal is meant to make you feel sympathy, which is pathos."},
+        {q:"An ad explains that a car uses less fuel and saves money. Which appeal is used?",choices:["Pathos","Logos","Ethos","Hyperbole"],answer:"Logos",explain:"Fuel savings and money are logical, practical reasons, so this is logos."}
       ]
     };
     // Add varied practice so each English topic has a full 50-question bank.
+    // Every generated question is chosen to avoid duplicate answer choices where possible.
     function addEnglishPractice() {
       const people = [
         ["The boy","his"],["The girl","her"],["The dog","its"],["The teacher","her"],
@@ -296,14 +607,16 @@
       ];
       people.push(["The doctor","his"],["The nurse","her"],["The bird","its"],["The team","its"],
         ["The musicians","their"],["The parents","their"],["The manager","his"],["The school","its"],
-        ["Every visitor","his or her"],["The sisters","their"]);
+        ["The brothers","their"],["The cousin","her"]
+      );
       people.forEach(([noun, pronoun], i) => {
         const object = ["lunch","project","notebook","uniform","assignment"][i % 5];
-        BANK.pronouns.push({q:`${noun} brought ___ ${object} to class.`,type:i % 2 ? "fill" : undefined,
-          choices:i % 2 ? undefined : ["his","her","their","its"],answer:pronoun,
+        BANK.pronouns.push({q:`${noun} brought ___ ${object} to class.`,type:["their","his or her"].includes(pronoun) || i % 2 ? "fill" : undefined,
+          choices:["their","his or her"].includes(pronoun) || i % 2 ? undefined : ["his","her","their","its"],answer:pronoun,
           acceptable:[pronoun],explain:`${noun} is ${pronoun === "their" ? "plural" : "singular"}, so ${pronoun} agrees with the antecedent.`});
-        BANK.pronouns.push({q:`Choose the correct pronoun: ${noun} forgot ___ ${object}.`,
+        if (!["their","his or her"].includes(pronoun)) BANK.pronouns.push({q:`Choose the correct pronoun: ${noun} forgot ___ ${object}.`,
           choices:["his","her","their","its"],answer:pronoun,explain:`Look at the antecedent ${noun}. The matching pronoun is ${pronoun}.`});
+        else BANK.pronouns.push({q:`In “${noun} brought ___ ${object},” the correct pronoun is ___`,type:"fill",answer:pronoun,acceptable:[pronoun],explain:`The antecedent ${noun} is ${pronoun === "their" ? "plural" : "singular"}, so use ${pronoun}.`});
       });
       const listWords = [
         ["books","pens","folders"],["red","blue","green"],["math","science","history"],
@@ -322,25 +635,149 @@
           answer:`We packed ${items[0]}, ${items[1]}, and ${items[2]}.`,explain:"Commas separate each item in a list."});
       });
       const clauseNouns = ["students","players","people","books","cars","teachers","animals","houses","friends","employees"];
-      clauseNouns.push("doctors","nurses","musicians","visitors","neighbors","scientists","writers","artists","workers","siblings");
+      clauseNouns.push("doctors","nurses","musicians");
       clauseNouns.forEach((noun, i) => {
-        const verb = ["studied","trained","arrived","I borrowed","I bought","helped","we saw","we visited","I invited","worked with"][i];
-        const essential = `The ${noun} who ${verb} received recognition.`;
-        const extra = `My ${noun === "students" ? "teacher" : noun.slice(0,-1) || noun}, who lives nearby, smiled.`;
+        const verb = ["studied","trained","arrived","helped","won prizes","worked hard","spoke first","signed up","passed the test","completed the course"];
+        const specificVerb = verb[i % verb.length];
+        const essential = `The ${noun} who ${specificVerb} received recognition.`;
+        const singular = {students:"student",players:"player",people:"person",books:"book",cars:"car",teachers:"teacher",animals:"animal",houses:"house",friends:"friend",employees:"employee",doctors:"doctor",nurses:"nurse",musicians:"musician"}[noun];
+        const extra = `My ${singular}, who lives nearby, smiled.`;
         BANK.clauses.push({q:`Is the clause in “${essential}” essential or non-essential?`,
-          choices:["Essential","Non-essential"],answer:"Essential",explain:`“Who ${verb}” identifies which ${noun}; without it, the meaning is less specific.`});
+          choices:["Essential","Non-essential"],answer:"Essential",explain:`“Who ${specificVerb}” identifies which ${noun}; without it, the meaning is less specific.`});
         BANK.clauses.push({q:`Choose the correctly punctuated sentence.`,choices:[
-          extra,extra.replace(", who", " who").replace("nearby,", "nearby"),`My ${noun}, who lives nearby is happy.`,`My ${noun} who lives nearby, is happy.`],
+          extra,extra.replace(", who", " who").replace("nearby,", "nearby"),`My ${singular}, who lives nearby is happy.`,`My ${singular} who lives nearby, is happy.`],
           answer:extra,explain:"The clause is extra information, so it needs a comma before and after."});
+        BANK.clauses.push({q:`In “${essential}”, the clause “who ${specificVerb}” is ___`,type:"fill",answer:"essential",acceptable:["essential"],explain:"It identifies which noun is meant, so the clause is essential."});
+        if (i < 1) BANK.clauses.push({q:`Is “who ${specificVerb}” in “${essential}” essential or non-essential?`,choices:["Essential","Non-essential"],answer:"Essential",explain:"It identifies which person or thing the sentence is about."});
       });
     }
     addEnglishPractice();
+    BANK.allVocab = [...BANK.doiVocab, ...BANK.soldierVocab, ...BANK.leanInVocab];
+    BANK.physicsW7 = [
+        {q:"The distance from the 1st crest to the 6th crest of a wave is 3.0 m. What is the wavelength?", choices:["a) 0.5 m","b) 0.75 m","c) 3.0 m","d) 0.6 m"], answer:"d) 0.6 m", explain:"From the 1st crest to the 6th crest there are 5 full wavelengths, so λ = 3.0 ÷ 5 = 0.6 m."},
+        {q:"Tsunami waves are classified as shallow-water waves when:", choices:["A) Their wavelength is much greater than the water depth.","B) Their wavelength is much smaller than the water depth.","C) Their amplitude is always greater than the water depth.","D) They travel only near the ocean surface"], answer:"A) Their wavelength is much greater than the water depth.", explain:"Shallow-water waves have a wavelength much greater than the water depth — true for tsunami waves in the open ocean."},
+        {q:"Wave X has twice the amplitude of wave Y. If intensity is proportional to amplitude squared, what is the intensity ratio?", choices:["A) 2","B) 4","C) 8","D) 1/2"], answer:"B) 4", explain:"Intensity is proportional to amplitude squared, so doubling the amplitude multiplies intensity by 2² = 4."},
+        {q:"A tsunami travels at 200 m/s with a wavelength of 100 km. Calculate its frequency.", choices:["A) 0.5 Hz","B) 0.002 Hz","C) 2 Hz","D) 0.02 Hz"], answer:"B) 0.002 Hz", explain:"Convert 100 km to 100,000 m, then f = v ÷ λ = 200 ÷ 100,000 = 0.002 Hz."},
+        {q:"Which pair consists only of mechanical waves?", choices:["a) Sound and radio waves","b) Light and water waves","c) Sound and seismic P-waves","d) Seismic S-waves and X-rays"], answer:"c) Sound and seismic P-waves", explain:"Mechanical waves need a medium: sound and seismic P-waves both do. Radio, light, and X-rays are electromagnetic."},
+        {q:"The amplitude of a wave on a string is doubled while everything else stays the same. How does the energy carried by the wave change?", choices:["a) It becomes twice as large","b) It becomes eight times as large","c) It stays unchanged overall","d) It becomes four times as large"], answer:"d) It becomes four times as large", explain:"A wave's energy is proportional to amplitude squared, so doubling the amplitude makes the energy 4 times larger."},
+        {q:"A wave travels through a medium at 40 m/s with a frequency of 5 Hz. What is its wavelength?", choices:["A) 8 m","B) 10 m","C) 200 m","D) 0.125 m"], answer:"A) 8 m", explain:"Use λ = v ÷ f = 40 ÷ 5 = 8 m."},
+        {q:"Which instrument is particularly useful for detecting changes in ocean pressure associated with tsunamis?", choices:["A) Barometer.","B) Thermometer.","C) DART ocean-bottom pressure sensor system.","D) Anemometer"], answer:"C) DART ocean-bottom pressure sensor system.", explain:"DART (Deep-ocean Assessment and Reporting of Tsunamis) uses ocean-bottom pressure sensors to detect tsunami waves."},
+        {q:"Which statement correctly distinguishes transverse waves from longitudinal waves?", choices:["A) Transverse particles vibrate parallel to wave direction.","B) Longitudinal particles vibrate perpendicular to wave direction.","C) Transverse particles vibrate perpendicular to wave direction.","D) Both types require a vacuum."], answer:"C) Transverse particles vibrate perpendicular to wave direction.", explain:"In a transverse wave, particles vibrate perpendicular to the direction of travel; in a longitudinal wave, they vibrate parallel."},
+        {q:". Which statement correctly explains the motion of water particles during a tsunami?", choices:["A) Water particles travel all the way from the earthquake location to the coast.","B) Water particles oscillate while energy propagates through the water.","C) Water particles remain completely stationary.","D) Only the ocean floor moves"], answer:"B) Water particles oscillate while energy propagates through the water.", explain:"Water particles oscillate around their position while the wave's energy travels across the ocean."},
+        {q:"A wave travels a distance of 240 m in 12 seconds. If its frequency is 5 Hz, what is its wavelength?", choices:["A) 2 m.","B) 4 m.","C) 10 m.","D) 20 m"], answer:"B) 4 m.", explain:"First find the speed: v = 240 ÷ 12 = 20 m/s. Then λ = v ÷ f = 20 ÷ 5 = 4 m."},
+        {q:". A wave pulse travels along a rope and reaches a fixed boundary. What happens to the reflected pulse?", choices:["A. It is reflected without inversion.","B. It disappears.","C. It is reflected with inversion.","D. Its frequency doubles."], answer:"C. It is reflected with inversion.", explain:"At a fixed boundary, the reflected pulse is inverted (flipped upside down)."},
+        {q:"Two waves travel through the same medium. Wave A has twice the frequency of wave B. Which statement is correct?", choices:["A) Wave A has twice the wavelength.","B) Wave A has half the wavelength.","C) Both waves have the same period.","D) Wave A travels twice as fast"], answer:"B) Wave A has half the wavelength.", explain:"In the same medium the speed is constant, so λ = v ÷ f: double the frequency and the wavelength is halved."},
+        {q:"What happens when a tsunami moves from deep water into shallow water?", choices:["A) Speed and wavelength increase.","B) Frequency increases and speed decreases.","C) Speed and wavelength decrease, while wave height may increase.","D) Speed remains constant."], answer:"C) Speed and wavelength decrease, while wave height may increase.", explain:"In shallower water a tsunami slows down and its wavelength shrinks, while its wave height can increase (shoaling)."},
+        {q:". If the amplitude of a wave is doubled, its intensity becomes:", choices:["A) Twice as large.","B) Three times as large.","C) Four times as large.","D) Half as large"], answer:"C) Four times as large.", explain:"Intensity ∝ amplitude², so doubling the amplitude gives 2² = 4 times the intensity."},
+        {q:"A source vibrates 1200 times in 2 minutes. What is the frequency of the waves it produces?", choices:["a) 600 Hz","b) 10 Hz","c) 20 Hz","d) 2400 Hz"], answer:"b) 10 Hz", explain:"2 minutes = 120 seconds, so f = 1200 ÷ 120 = 10 Hz."},
+        {q:"A wave travels at a constant speed. If its frequency doubles, its wavelength:", choices:["A) Doubles.","B) Becomes four times larger.","C) Is halved.","D) Remains unchanged"], answer:"C) Is halved.", explain:"With constant speed, λ = v ÷ f, so doubling the frequency halves the wavelength."},
+        {q:"What does a wave transfer from one place to another?", choices:["a) Both matter and energy over the full distance","b) Energy without net movement of the medium","c) Mass of the medium but no energy at all","d) Only the particles of the medium, carrying no energy"], answer:"b) Energy without net movement of the medium", explain:"A wave transfers energy from place to place without a net movement of the medium's particles."},
+        {q:"Two tsunami waves have the same frequency. Wave A travels through deeper water than Wave B. According to the shallow-water wave model, which statement is correct?", choices:["A) Wave A generally travels faster and has a longer wavelength.","B) Wave A travels slower and has a shorter wavelength.","C) Both waves must have identical speeds.","D) Wave B has a greater frequency"], answer:"A) Wave A generally travels faster and has a longer wavelength.", explain:"In deeper water tsunamis travel faster (v = √(g·d)); with the same frequency, λ = v ÷ f is longer too."},
+        {q:"In a longitudinal wave, the wavelength is the distance between which two points?", choices:["a) A compression and the next rarefaction","b) A compression and the very next point of zero pressure","c) Two successive compressions","d) The equilibrium position and the most squeezed point"], answer:"c) Two successive compressions", explain:"In a longitudinal wave, one wavelength is the distance between two successive compressions (or two successive rarefactions)."},
+        {q:"Two coherent waves have a wavelength of 0.8 m. Their path difference is 1.2 m. What type of interference occurs?", choices:["A. Constructive interference","B. Destructive interference","C. No interference","D. Reflection"], answer:"B. Destructive interference", explain:"Path difference = 1.2 m = 1.5 × 0.8 m = (n + ½)λ, which causes destructive interference."},
+        {q:"A crest and the adjacent trough are separated by 0.8 m along the direction of travel. What is the wavelength?", choices:["a) 0.8 m","b) 1.6 m","c) 0.4 m","d) 3.2 m"], answer:"b) 1.6 m", explain:"A crest to the adjacent trough is half a wavelength, so λ = 2 × 0.8 = 1.6 m."},
+        {q:"If the frequency of a wave doubles while its speed remains constant, what happens to its wavelength?", choices:["A) It doubles.","B) It becomes four times greater.","C) It remains unchanged.","D) It becomes half its original value."], answer:"D) It becomes half its original value.", explain:"Since λ = v ÷ f and speed stays the same, doubling the frequency makes the wavelength half as large."},
+        {q:"When sound travels through air, air particles:", choices:["A) Travel with the sound wave over long distances.","B) Vibrate parallel to the direction of wave propagation.","C) Vibrate perpendicular to the direction of propagation.","D) Remain completely stationary"], answer:"B) Vibrate parallel to the direction of wave propagation.", explain:"Sound is a longitudinal wave in air: air particles vibrate back and forth parallel to the wave's direction of travel."},
+        {q:"Two coherent waves meet in phase. Their amplitudes are 5 cm and 3 cm. What is the resultant amplitude?", choices:["A. 2 cm","B. 8 cm","C. 15 cm","D. 0 cm"], answer:"B. 8 cm", explain:"When two coherent waves meet in phase, their amplitudes add: 5 + 3 = 8 cm."},
+        {q:"Which pair consists only of waves that can travel through a vacuum?", choices:["a) Sound and radio waves","b) Water waves and light","c) Light and radio waves","d) Seismic waves and X-rays"], answer:"c) Light and radio waves", explain:"Only electromagnetic waves travel through a vacuum: light and radio waves."},
+        {q:"A tsunami has a wavelength of 150 km and a period of 25 minutes. Calculate its speed.", choices:["A) 50 m/s","B) 75 m/s","C) 100 m/s","D) 150 m/s"], answer:"C) 100 m/s", explain:"25 minutes = 1500 s and 150 km = 150,000 m, so v = 150,000 ÷ 1500 = 100 m/s."},
+        {q:"A wave has a period of 0.04 s. What is its frequency?", choices:["a) 0.04 Hz","b) 4 Hz","c) 25 Hz","d) 250 Hz"], answer:"c) 25 Hz", explain:"Frequency is the reciprocal of the period: f = 1 ÷ 0.04 = 25 Hz."},
+        {q:"Why does a tsunami often increase in height as it approaches the coastline?", choices:["A) Its frequency increases dramatically.","B) Its wavelength increases.","C) Its speed decreases and its energy becomes concentrated in a smaller water depth.","D) The ocean floor becomes deeper"], answer:"C) Its speed decreases and its energy becomes concentrated in a smaller water depth.", explain:"As the water gets shallower, the tsunami slows down and its energy is compressed into less depth, so the wave grows taller (shoaling)."},
+        {q:"sound wave passes from air into water. Which quantity stays the same?", choices:["a) Its wavelength","b) Its speed of travel","c) Both its speed and wavelength","d) Its frequency"], answer:"d) Its frequency", explain:"Frequency is fixed by the source and does not change when a wave crosses into another medium; speed and wavelength change."},
+        {q:"A tsunami has a period of 20 minutes. What is its frequency in hertz?", choices:["A) 0.05 Hz.","B) 0.00083 Hz.","C) 0.0083 Hz.","D) 0.083 Hz"], answer:"B) 0.00083 Hz.", explain:"20 minutes = 1200 seconds, so f = 1 ÷ 1200 ≈ 0.00083 Hz."},
+        {q:"A wave pulse reaches a free boundary. What happens to the reflected pulse?", choices:["A. It is inverted.","B. It is reflected without inversion.","C. Its amplitude becomes zero.","D. Its wavelength becomes zero."], answer:"B. It is reflected without inversion.", explain:"At a free boundary, a pulse reflects without inversion (it is not flipped)."},
+        {q:"A tsunami travels through deep ocean water at 200 m/s. If its wavelength is 100 km, what is its frequency?", choices:["A) 0.002 Hz.","B) 0.02 Hz.","C) 2 Hz.","D) 20 Hz"], answer:"A) 0.002 Hz.", explain:"f = v ÷ λ = 200 ÷ 100,000 = 0.002 Hz."},
+        {q:"Why does sound travel faster in water than in air?", choices:["A) Water has a higher temperature in all conditions.","B) Water particles are generally closer together and transmit vibrations more effectively.","C) Sound has a higher frequency in water.","D) Water changes sound into an electromagnetic wave."], answer:"B) Water particles are generally closer together and transmit vibrations more effectively.", explain:"Water particles are much closer together than air particles, so vibrations pass from particle to particle faster."},
+        {q:"On a transverse wave, a crest and the nearest trough are 6 cm apart vertically. What is the amplitude?", choices:["a) 6 cm","b) 3 cm","c) 12 cm","d) It cannot be found without the wavelength"], answer:"b) 3 cm", explain:"Crest-to-trough height equals 2 × amplitude, so amplitude = 6 ÷ 2 = 3 cm."},
+        {q:"A wave has a frequency of 25 Hz and a wavelength of 0.4 m. Calculate its speed.", choices:["A. 10 m/s","B. 25 m/s","C. 62.5 m/s","D. 100 m/s"], answer:"A. 10 m/s", explain:"v = f × λ = 25 × 0.4 = 10 m/s."},
+        {q:"Two waves meet at a point. Their displacements are +7 cm and −4 cm. What is the resultant displacement?", choices:["A. +11 cm","B. +3 cm","C. −3 cm","D. −11 cm"], answer:"B. +3 cm", explain:"Add the displacements including their signs: +7 + (−4) = +3 cm."},
+        {q:"Why can a tsunami become more destructive near the coast?", choices:["A) Its frequency increases dramatically.","B) Its wavelength becomes infinitely large.","C) Water particles stop vibrating.","D) Shoaling increases wave height and flooding potential."], answer:"D) Shoaling increases wave height and flooding potential.", explain:"Near the coast, shoaling slows the wave and increases its height, raising the risk of destructive flooding."},
+        {q:"A water wave travels from deep water into shallow water. Which statement is correct?", choices:["A. Its speed increases and frequency decreases.","B. Its speed decreases and frequency remains constant.","C. Its wavelength increases and frequency increases.","D. Its speed and frequency both increase."], answer:"B. Its speed decreases and frequency remains constant.", explain:"Entering shallower water slows the wave down, while its frequency stays the same because it is set by the source."},
+        {q:"A tsunami travels from deep ocean water into a shallow coastal region. Its frequency remains approximately constant. If its speed decreases to one-quarter of its original value, what happens to its wavelength?", choices:["A) It becomes four times larger.","B) It becomes twice as large.","C) It becomes one-quarter of its original value.","D) It remains unchanged"], answer:"C) It becomes one-quarter of its original value.", explain:"With frequency constant and λ = v ÷ f, reducing the speed to one-quarter reduces the wavelength to one-quarter too."}
+    ];
+    const VOCAB_GROUPS = [
+      ["Declaration of Independence (Vocabulary)", [
+        ["invest","verb","To put money, time, or effort into something hoping for a future benefit.","Business owners invest money in new projects."],
+        ["establish","verb","To create, set up, or found something.","The leaders established a new organization."],
+        ["abdicate","verb","To formally give up power, a throne, or a position.","The king abdicated the throne."],
+        ["affect","verb","To influence or change something.","Social media can affect students' performance."],
+        ["influence","verb","To have an effect on someone or something.","The new policy influenced people's choices."],
+        ["abandon","verb","To leave behind or stop supporting something.","They refused to abandon their goal."]
+      ]],
+      ["A Soldier for the Crown (Vocabulary)", [
+        ["capacity","noun","The ability, skill, or potential to do something.","She had the capacity to succeed."],
+        ["belatedly","adverb","Happening late, or after the expected time.","He belatedly apologized for the mistake."],
+        ["elusive","adjective","Difficult to find, catch, or achieve.","The solution proved to be elusive."],
+        ["unalienable","adjective","Unable to be taken away or surrendered.","Life and liberty are unalienable rights."]
+      ]],
+      ["Letter to John Adams / Lean In (Vocabulary)", [
+        ["demur","verb","To object or hesitate politely; to disagree.","Mona demurred because she felt unready."],
+        ["internalize","verb","To absorb or accept ideas or feelings deeply.","Children often internalize the values they see at home."],
+        ["deprive","verb","To take something away from someone.","Phones can deprive you of sleep."],
+        ["parity","noun","Equality, especially in pay, status, or treatment.","The players asked for pay parity."],
+        ["impunity","noun","Freedom from punishment or consequences.","Bullies must not act with impunity."],
+        ["watershed","noun","A turning point or major dividing moment.","Getting her first job was a watershed in her life."]
+      ]]
+    ];
+    BANK.allReading = [...BANK.doiRead1, ...BANK.doiRead2, ...BANK.soldierRead1, ...BANK.soldierRead2];
+    function addRhetoricPractice() {
+      const appealExamples = [
+        ["A scientist explains the clinical test results of a medicine.","Logos","Numbers and test results use logic and evidence."],
+        ["A famous athlete says this is the best running shoe.","Ethos","The athlete's expertise builds credibility."],
+        ["A commercial shows a child smiling with a new puppy.","Pathos","Warm, emotional imagery appeals to feelings."],
+        ["An ad lists that the battery lasts 20 hours and costs $10 less.","Logos","Specific facts and prices appeal to reason."],
+        ["A teacher with 20 years of experience recommends a workbook.","Ethos","Experience makes the speaker trustworthy."],
+        ["An ad shows a family reuniting after years apart.","Pathos","The scene is designed to stir emotion."],
+        ["A dentist explains why a toothpaste protects enamel.","Ethos","A professional expert gives authority."],
+        ["A charity ad shows an empty shelter and asks for help.","Pathos","Sad imagery encourages sympathy and action."],
+        ["A phone ad compares storage, speed, and camera resolution.","Logos","Technical comparisons rely on facts."],
+        ["A chef with a Michelin star endorses a pan.","Ethos","A respected chef gives the message credibility."]
+      ];
+      appealExamples.forEach(([scenario, appeal, reason], i) => {
+        BANK.rhetoric.push({q:`An advertisement: ${scenario} Which appeal is mainly used?`,
+          choices:["Ethos","Pathos","Logos","Repetition"],answer:appeal,explain:reason});
+        if (i % 2 === 0) BANK.rhetoric.push({q:`The appeal used when an ad relies on ${appeal === "Ethos" ? "credibility and expertise" : appeal === "Pathos" ? "emotion and feeling" : "facts and logic"} is ___`,
+          type:"fill",answer:appeal.toLowerCase(),acceptable:[appeal.toLowerCase(),appeal],explain:reason});
+      });
+      const deviceExamples = [
+        ["“Save now, shop now, smile now!”","Repetition","The same sentence pattern is repeated."],
+        ["“Can you afford to miss this deal?”","Rhetorical question","A question used for persuasion, not for an answer."],
+        ["“Stop dreaming. Start doing.”","Imperative","Direct commands tell the reader what to do."],
+        ["“The best coffee in the entire universe.”","Hyperbole","Deliberate exaggeration for effect."],
+        ["“The wind whispered through the trees.”","Personification","A nonhuman thing is given a human action."],
+        ["“Cool, crisp, and creamy.”","Alliteration","Repeated initial consonant sounds."],
+        ["“Buy one, get one free!”","Repetition","Key buying words are repeated for emphasis."],
+        ["“Are you ready for a brighter tomorrow?”","Rhetorical question","Engages the audience with a question."],
+        ["“Discover the difference today.”","Imperative","A direct command invites action."],
+        ["“This bag weighs almost nothing at all.”","Hyperbole","Exaggeration stresses how light it is."],
+        ["“The coffee sang to me each morning.”","Personification","Coffee is given the human action of singing."],
+        ["“Sweet, smooth, and simple.”","Alliteration","Repeated s sound creates rhythm."]
+      ];
+      deviceExamples.forEach(([quote, device, reason], i) => {
+        BANK.rhetoric.push({q:`${quote} Which rhetorical device is used?`,
+          choices:["Repetition","Rhetorical question","Imperative","Hyperbole","Personification","Alliteration"],answer:device,explain:reason});
+        if (i % 2 === 1) BANK.rhetoric.push({q:`“${quote}” uses ___`,type:"fill",answer:device.toLowerCase(),acceptable:[device.toLowerCase(),device],explain:reason});
+      });
+      const deviceDefs = [
+        ["Repeating a word or phrase for emphasis","Repetition","Repetition makes a slogan stick in memory."],
+        ["Exaggerating for effect, not literally","Hyperbole","Hyperbole stretches the truth to make a point."],
+        ["Giving human qualities to something nonhuman","Personification","Personification makes objects or animals feel alive."],
+        ["A question asked for effect, not an answer","Rhetorical question","It makes the audience think or feel."],
+        ["Repeating the same beginning consonant sound","Alliteration","Alliteration creates rhythm and catches attention."],
+        ["A direct command telling the audience to act","Imperative","Imperatives push the reader toward action."]
+      ];
+      deviceDefs.forEach(([definition, device, reason]) => {
+        BANK.rhetoric.push({q:`Which device is described: ${definition}?`,choices:["Repetition","Hyperbole","Personification","Rhetorical question","Alliteration","Imperative"],answer:device,explain:reason});
+      });
+      BANK.rhetoric.push({q:"An ad says its cereal is the only one that can make you a genius. Which device is used?",choices:["Hyperbole","Alliteration","Repetition","Imperative"],answer:"Hyperbole",explain:"Claiming a cereal makes you a genius is deliberate exaggeration."});
+    }
+    addRhetoricPractice();
     const mixed = [
       ...BANK.praeteritum.slice(1, 4), ...BANK.reading.slice(1, 4), ...BANK.connectors.slice(1, 4)
     ];
     const $ = id => document.getElementById(id);
-    let topic = "", mode = "both", questions = [], index = 0, score = 0, answered = false, selected = null;
-    const labels = {praeteritum:"Präteritum", reading:"Schreiben & Lesen", connectors:"Obwohl / Trotzdem", mixed:"Mixed Sprint", pronouns:"Pronoun–Antecedent Agreement", punctuation:"Commas, Colons & Semicolons", clauses:"Essential & Non-essential Clauses"};
+    let topic = "", mode = "both", questions = [], index = 0, score = 0, answered = false, selected = null, scored = new Set(), done = new Set();
+    const labels = {praeteritum:"Präteritum", reading:"Schreiben & Lesen", connectors:"Obwohl / Trotzdem", mixed:"Mixed Sprint", pronouns:"Pronoun–Antecedent Agreement", punctuation:"Commas, Colons & Semicolons", clauses:"Essential & Non-essential Clauses", rhetoric:"Rhetorical Strategies in Ads", doiVocab:"Declaration of Independence — Vocabulary", doiRead1:"Declaration of Independence — Part 1", doiRead2:"Declaration of Independence — Final Paragraphs", soldierVocab:"A Soldier for the Crown — Vocabulary", soldierRead1:"A Soldier for the Crown — Part 1", soldierRead2:"A Soldier for the Crown — Part 2", leanInVocab:"Letter to John Adams / Lean In — Vocabulary", allVocab:"All Vocabulary", allReading:"All Reading Questions", physicsW7:"Physics — W7 CW review"};
     const LESSONS = {
       praeteritum: {
         intro:"Präteritum is the simple past. First find the subject (ich, du, er, wir…), then choose the correct past verb form.",
@@ -404,6 +841,32 @@
           ["The removal test","Remove the clause. If the sentence still identifies the noun, it is probably non-essential.","<span class='rule'>My brother, who is kind, smiled.</span>"],
           ["Punctuation pattern","Non-essential clauses need a comma before and after when they appear in the middle.","<span class='rule'>Noun, who/which …, verb.</span>"]
         ]
+      },
+      allVocab: {
+        intro:"These are all the vocabulary questions combined. Read the whole sentence first, then ask which definition fits the blank.",
+        cards:[
+          ["Vocabulary solving method","Find the clue in the sentence, then test each word by substituting it into the blank.","<div class='example'>“She had the ___ to succeed” → ability = <b>capacity</b>.</div>"],
+          ["Remember the word families","invest / establish / affect / abdicate · capacity / belatedly / elusive / unalienable · demur / internalize / deprive / parity / impunity / watershed","<span class='rule'>belatedly = late</span> <span class='rule'>elusive = hard to find</span>"],
+          ["Word forms matter","Some words are nouns, some are verbs, and some are adverbs. Check which form the sentence needs.","<div class='example'>“He ___ apologized” needs an adverb → <b>belatedly</b>.</div>"]
+        ]
+      },
+      allReading: {
+        intro:"All reading questions combined. Use the passage clues and remember: inference means an educated conclusion based on evidence.",
+        cards:[
+          ["Main idea vs detail","Main idea covers the whole passage. A detail supports it.","<div class='example'>The Declaration's main purpose: justify separation from Britain.</div>"],
+          ["Tone and purpose","Tone is the author's attitude. Purpose is why the text was written.","<span class='rule'>Serious and accusing</span> <span class='rule'>To persuade</span>"],
+          ["Inference","Combine text evidence with what you know. Do not pick an extreme or unsupported answer.","<div class='example'>Repeated complaints → long-term unfair treatment.</div>"],
+          ["Point of view","First-person uses I; second-person uses you; third-person uses he/she/they.","<div class='example'>“I” tells the story → <b>first-person</b>.</div>"]
+        ]
+      },
+      rhetoric: {
+        intro:"Ads persuade in three main ways: credibility (ethos), emotion (pathos), and logic (logos). Rhetorical devices are the wording tricks used to deliver the message.",
+        cards:[
+          ["1. The three appeals","Ask: Why should I believe this ad?","<span class='rule'>Ethos = trust / expertise</span><br><span class='rule'>Pathos = feelings</span><br><span class='rule'>Logos = facts / logic</span>"],
+          ["2. Appeals vs devices","Appeals are the reason to agree. Devices are how the message is written.","<div class='example'>A doctor recommending toothpaste = <b>ethos</b>.<br>Repeating “buy it now” = <b>repetition</b>.</div>"],
+          ["3. Spot the device","Look for repeated sounds, repeated words, exaggeration, questions, commands, or human traits.","<div class='example'><b>Alliteration:</b> Fresh food for fantastic families.<br><b>Hyperbole:</b> The best in the universe!</div>"],
+          ["4. Solving checklist","First decide: appeal or device? Then look for the clue: expert / emotion / facts, or repeated words / sounds / question / command.","<div class='example'>“Why wait?” → <b>rhetorical question</b>.<br>“Saves $20” → <b>logos</b>.</div>"]
+        ]
       }
     };
     const LESSON_EXAMPLES = {
@@ -413,21 +876,31 @@
       mixed:["Example question: Es war spät. Trotzdem ___ ich weiter. (lernen)","Answer: <b>lernte</b> — trotzdem starts a normal sentence: Trotzdem lernte ich weiter."],
       pronouns:["Example question: The athletes celebrated because ___ team had won.","Answer: <b>their</b> — athletes is plural, so the pronoun must be plural too."],
       punctuation:["Example question: She had one goal ___ to win.","Answer: <b>:</b> — a colon introduces the explanation of the goal."],
-      clauses:["Example question: The book ___ I borrowed was interesting.","Answer: No commas — this clause identifies which book, so it is essential."]
+      clauses:["Example question: The book ___ I borrowed was interesting.","Answer: No commas — this clause identifies which book, so it is essential."],
+      rhetoric:["Example question: “Fresh food for fantastic families.” Which device is used?","Answer: <b>Alliteration</b> — the repeated f sound catches attention."]
     };
     function show(view) { document.querySelectorAll(".view").forEach(v => v.classList.remove("active")); $(view).classList.add("active"); window.scrollTo({top:0, behavior:"smooth"}); }
     function start(which, selectedMode = mode) {
       topic = which; mode = selectedMode;
       const all = (which === "mixed" ? mixed : BANK[which]);
+      if (mode === "revision") {
+        $("revisionTitle").textContent = `Revision: ${labels[which]}`;
+        $("revisionList").innerHTML = all.map((x, i) =>
+          `<article class="rev-card"><div class="rev-num">${i + 1}</div><div class="rev-q">${x.q}</div><div class="rev-answer">Answer: ${x.answer}${x.choices ? "<br><small>" + x.choices.join(" · ") + "</small>" : ""}</div><div class="rev-explain">${x.explain}</div></article>`
+        ).join("");
+        show("revisionView");
+        return;
+      }
       questions = all.filter(x => mode === "both" || (mode === "fill" ? x.type === "fill" : x.type !== "fill")).map(x => ({...x}));
-      if (!questions.length) questions = all.map(x => ({...x}));
-      index = 0; score = 0; show("quizView"); $("topicLabel").textContent = labels[topic]; render();
+      if (!questions.length) { mode = "both"; questions = all.map(x => ({...x})); }
+      index = 0; score = 0; scored = new Set(); done = new Set(); show("quizView"); $("topicLabel").textContent = labels[topic]; render();
     }
     function render() {
       const item = questions[index]; answered = false; selected = null;
       $("qNumber").textContent = `${index + 1} / ${questions.length}`;
+      $("podPage").textContent = `p. ${index + 1} of ${questions.length}`;
       $("typeLabel").textContent = item.type === "fill" ? "Type the answer" : "Choose an answer";
-      $("progress").style.width = `${(index / questions.length) * 100}%`;
+      $("progress").style.width = `${((index + 1) / questions.length) * 100}%`;
       $("question").innerHTML = item.q.replace("___", '<span class="blank">___</span>');
       const area = $("answerArea"); area.innerHTML = "";
       if (item.type === "fill") {
@@ -437,22 +910,31 @@
         $("fillInput").addEventListener("keydown", e => { if (e.key === "Enter") checkFill(); });
       } else {
         const choices = [...item.choices].sort(() => Math.random() - .5);
-        area.innerHTML = '<div class="choices">' + choices.map(c => `<button class="choice">${c}</button>`).join("") + "</div>";
+        const escAttr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        area.innerHTML = '<div class="choices">' + choices.map(c =>
+          `<button class="choice" data-answer="${escAttr(c)}"><span class="choice-handle"><span class="choice-dot"></span></span><span class="choice-text">${c}</span></button>`
+        ).join("") + "</div>";
         area.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => checkChoice(btn, item)));
       }
-      $("feedback").className = "feedback"; $("nextBtn").className = "next";
+      const canMove = answered || done.has(index);
+      $("feedback").className = "feedback"; $("nextBtn").className = canMove ? "next show" : "next";
+      $("podPrev").disabled = index === 0;
+      $("podNext").disabled = !canMove;
     }
     function finishAnswer(correct, item) {
-      if (answered) return; answered = true; if (correct) score++;
+      if (answered) return; answered = true; done.add(index);
+      if (correct) scored.add(index); else scored.delete(index);
+      score = scored.size;
       $("feedbackTitle").textContent = correct ? "✓ Correct!" : `✗ Not quite — the answer is “${item.answer}”`;
       $("explanation").textContent = " " + item.explain;
       $("feedback").className = `feedback show ${correct ? "good" : "bad"}`;
       $("nextBtn").className = "next show"; $("progress").style.width = `${((index + 1) / questions.length) * 100}%`;
+      $("podNext").disabled = false;
       const input = $("fillInput"); if (input) { input.disabled = true; $("submitBtn").disabled = true; input.style.borderColor = correct ? "#83dfbb" : "#f1a0a8"; }
     }
     function checkChoice(btn, item) {
-      const correct = btn.textContent === item.answer;
-      document.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (b.textContent === item.answer) b.classList.add("correct"); });
+      const correct = btn.dataset.answer === item.answer;
+      document.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (b.dataset.answer === item.answer) b.classList.add("correct"); });
       if (!correct) btn.classList.add("wrong"); finishAnswer(correct, item);
     }
     function checkFill() {
@@ -460,6 +942,9 @@
       if (!value) return; finishAnswer((item.acceptable || [item.answer]).some(a => a.toLowerCase() === value), item);
     }
     function next() { if (!answered) return; if (index < questions.length - 1) { index++; render(); } else finish(); }
+    function previousQuestion() {
+      if (index > 0) { index--; render(); }
+    }
     function finish() {
       const percent = Math.round(score / questions.length * 100);
       const oldBest = Number(localStorage.getItem("deutschBest") || 0);
@@ -471,32 +956,142 @@
       show("resultView");
     }
     function updateStats() { $("totalScore").textContent = localStorage.getItem("deutschPoints") || 0; $("bestScore").textContent = (localStorage.getItem("deutschBest") || 0) + "%"; }
+    const VOCAB_TOPIC_GROUPS = {
+      doiVocab: ["Declaration of Independence (Vocabulary)"],
+      soldierVocab: ["A Soldier for the Crown (Vocabulary)"],
+      leanInVocab: ["Letter to John Adams / Lean In (Vocabulary)"],
+      allVocab: null
+    };
+    function openVocabList(which = "allVocab") {
+      topic = which;
+      const allowed = VOCAB_TOPIC_GROUPS[which];
+      $("vocabTitle").textContent = allowed ? `${labels[which]} — Word List` : "All Vocabulary Words";
+      $("vocabGroups").innerHTML = VOCAB_GROUPS.filter(([title]) => !allowed || allowed.includes(title)).map(([title, words]) =>
+        `<div class="vocab-group"><h3>${title}</h3>` + words.map(([word, pos, meaning, example]) =>
+          `<div class="vocab-row"><div class="vocab-word">${word}<small>${pos}</small></div><div class="vocab-meaning">${meaning}<em>“${example}”</em></div></div>`
+        ).join("") + "</div>"
+      ).join("");
+      $("vocabStartQuiz").textContent = mode === "revision" ? "Open revision →" : `Start ${BANK[which].length}-question quiz →`;
+      show("vocabView");
+    }
+    const NO_LESSON = new Set(["doiRead1","doiRead2","soldierRead1","soldierRead2","allReading","physicsW7"]);
     function openLesson(which) {
-      topic = which; const lesson = LESSONS[which];
+      if (VOCAB_TOPIC_GROUPS.hasOwnProperty(which)) return openVocabList(which);
+      topic = which;
+      if (NO_LESSON.has(which)) {
+        $("lessonTitle").textContent = labels[which];
+        $("lessonIntro").textContent = "";
+        $("lessonCards").innerHTML = "";
+        show("lessonView");
+        return;
+      }
+      const generic = {intro:"Read each question carefully, look for the clue in the sentence, and use the explanation after every answer to learn.",cards:[["1. Read the whole question","Do not rush. Identify exactly what is being asked.","<div class='example'>Vocabulary → find the clue in the sentence. Reading → find evidence in the passage.</div>"],["2. Eliminate wrong choices","Cross out answers that clearly do not fit.","<div class='example'>Check tense, meaning, and tone.</div>"],["3. Learn from explanations","After each answer, read the explanation so the next question is easier.","<span class='rule'>Mistakes are part of learning.</span>"]]};
+      const lesson = LESSONS[which] || generic;
       $("lessonTitle").textContent = `Learn: ${labels[which]}`;
       $("lessonIntro").textContent = lesson.intro;
-      const example = LESSON_EXAMPLES[which];
+      const example = LESSON_EXAMPLES[which] || ["Example: Read the sentence and find the clue before choosing.","Answer: Use the explanation after each question to see why the answer works."];
       $("lessonCards").innerHTML = lesson.cards.map(c => `<article class="lesson-card"><h3>${c[0]}</h3><p>${c[1]}</p>${c[2]}</article>`).join("") +
         `<article class="lesson-card" style="grid-column:1/-1;border-color:#9bd9b7"><h3>✏️ Try this example</h3><p>${example[0]}</p><div class="example">${example[1]}</div></article>`;
       show("lessonView");
     }
-    document.querySelectorAll(".topic").forEach(b => b.addEventListener("click", () => openLesson(b.dataset.topic)));
-    $("lessonBack").addEventListener("click", () => show("homeView"));
+    const SUBJECT_TOPICS = {
+      german: ["praeteritum","reading","connectors","mixed"],
+      creative: ["pronouns","punctuation","clauses","rhetoric"],
+      english: ["doiVocab","doiRead1","doiRead2","soldierVocab","soldierRead1","soldierRead2","leanInVocab","allVocab","allReading"],
+      physics: ["physicsW7"]
+    };
+    const TOPIC_BUTTONS = {
+      praeteritum:["⏳","Präteritum","Regular, irregular & modal verbs","12 questions →"],
+      reading:["📖","Schreiben & Lesen","Understand texts and write clearly","10 questions →"],
+      connectors:["🧩","Obwohl / Trotzdem","Connect ideas with confidence","10 questions →"],
+      mixed:["⚡","Mixed Sprint","A little bit of everything","12 questions →"],
+      pronouns:["👥","Pronoun Agreement","Match pronouns with their antecedents","50 questions →"],
+      punctuation:["✍️","Commas, Colons & Semicolons","Choose the punctuation that fits","50 questions →"],
+      clauses:["🔎","Essential Clauses","Essential and non-essential clauses","50 questions →"],
+      rhetoric:["📣","Rhetorical Strategies in Ads","Ethos, pathos, logos & devices","50 questions →"],
+      doiVocab:["📜","Declaration: Vocabulary","invest, establish, abdicate, affect","Word list →"],
+      doiRead1:["🏛️","Declaration of Independence","Tone, rights & complaints (Part 1)","10 questions →"],
+      doiRead2:["🗽","Declaration: Final Paragraphs","Date, purpose & author (Part 2)","10 questions →"],
+      soldierVocab:["🔑","A Soldier for the Crown: Vocab","capacity, belatedly, elusive, unalienable","Word list →"],
+      soldierRead1:["⚔️","A Soldier for the Crown: Part 1","Plot, symbols & point of view","15 questions →"],
+      soldierRead2:["📖","A Soldier for the Crown: Part 2","Suspense, themes & ending","17 questions →"],
+      leanInVocab:["💬","Letter to John Adams / Lean In","demur, internalize, deprive, parity…","Word list →"],
+      allVocab:["🧠","All Vocabulary","Word list + meanings + 32-question quiz","Open list →"],
+      allReading:["📚","All Reading Questions","Every reading question in one quiz","52 questions →"],
+      physicsW7:["🌊","W7 CW review","Waves, tsunamis & interference","40 questions →"]
+    };
+    function openSubject(which) {
+      $("subjectLabel").textContent = which[0].toUpperCase() + which.slice(1);
+      $("topicHeading").textContent = `${which[0].toUpperCase() + which.slice(1)} quizzes`;
+      $("topicList").innerHTML = SUBJECT_TOPICS[which].map(key => {
+        const [emoji, title, desc, count] = TOPIC_BUTTONS[key];
+        return `<button class="topic" data-topic="${key}"><span class="emoji">${emoji}</span><h3>${title}</h3><p>${desc}</p><strong>${count}</strong></button>`;
+      }).join("");
+      $("topicList").querySelectorAll(".topic").forEach(b => b.addEventListener("click", () => openLesson(b.dataset.topic)));
+      show("homeView");
+    }
+    document.querySelectorAll("[data-subject]").forEach(b => b.addEventListener("click", () => openSubject(b.dataset.subject)));
+    $("subjectsBack").addEventListener("click", () => show("startView"));
+    $("lessonBack").addEventListener("click", () => openSubject(Object.keys(SUBJECT_TOPICS).find(s => SUBJECT_TOPICS[s].includes(topic)) || "german"));
+    $("vocabBack").addEventListener("click", () => openSubject("english"));
+    $("vocabStartQuiz").addEventListener("click", () => start(topic, mode));
+    $("revisionBack").addEventListener("click", () => {
+      if (VOCAB_TOPIC_GROUPS.hasOwnProperty(topic)) openVocabList(topic);
+      else openLesson(topic);
+    });
     document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
       mode = button.dataset.mode;
-      document.querySelectorAll("[data-mode]").forEach(b => b.style.background = "");
-      button.style.background = "#bfead0";
+      document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      $("startPractice").textContent = mode === "revision" ? "Open revision →" : "Start practice →";
+      $("vocabStartQuiz").textContent = mode === "revision" ? "Open revision →" : `Start ${BANK[topic] ? BANK[topic].length : 0}-question quiz →`;
     }));
     $("startPractice").addEventListener("click", () => start(topic, mode));
-    $("backBtn").addEventListener("click", () => show("homeView"));
+    $("backBtn").addEventListener("click", () => openSubject(Object.keys(SUBJECT_TOPICS).find(s => SUBJECT_TOPICS[s].includes(topic)) || "german"));
     $("nextBtn").addEventListener("click", next);
+    $("podPrev").addEventListener("click", previousQuestion);
+    $("podNext").addEventListener("click", next);
     $("againBtn").addEventListener("click", () => start(topic));
-    $("homeBtn").addEventListener("click", () => show("homeView"));
+    $("homeBtn").addEventListener("click", () => show("startView"));
     document.addEventListener("keydown", e => { if (e.code === "Space" && answered && $("quizView").classList.contains("active")) { e.preventDefault(); next(); } });
     const savedTheme = localStorage.getItem("deutschTheme");
     if (savedTheme === "black") document.body.classList.add("no-gradient");
+    if (localStorage.getItem("deutschJupiter") === "1") document.body.classList.add("jupiter");
+    const savedZoom = localStorage.getItem("deutschZoom") || "normal";
+    if (savedZoom !== "normal") document.body.classList.add("zoom-" + savedZoom);
+    function setZoom(value) {
+      document.body.classList.remove("zoom-small", "zoom-large", "zoom-xlarge");
+      if (value !== "normal") document.body.classList.add("zoom-" + value);
+      localStorage.setItem("deutschZoom", value);
+    }
+    $("zoomOut").addEventListener("click", () => {
+      const current = document.body.classList.contains("zoom-xlarge") ? "xlarge" : document.body.classList.contains("zoom-large") ? "large" : document.body.classList.contains("zoom-small") ? "small" : "normal";
+      setZoom(current === "xlarge" ? "large" : current === "large" ? "normal" : "small");
+    });
+    $("zoomIn").addEventListener("click", () => {
+      const current = document.body.classList.contains("zoom-small") ? "small" : document.body.classList.contains("zoom-large") ? "large" : document.body.classList.contains("zoom-xlarge") ? "xlarge" : "normal";
+      setZoom(current === "small" ? "normal" : current === "normal" ? "large" : "xlarge");
+    });
     function updateThemeButton() { $("themeToggle").textContent = document.body.classList.contains("no-gradient") ? "◐ Green gradient" : "● Pure black"; }
+    function updateJupiterButton() {
+      const on = document.body.classList.contains("jupiter");
+      $("jupiterToggle").classList.toggle("active", on);
+      $("jupiterToggle").textContent = on ? "✓ Jupiter look" : "🟠 Jupiter look";
+      document.querySelector(".brand").innerHTML = `<span class="logo">${on ? "J" : "ä"}</span> ${on ? "Jupiter ED" : "Deutsch Sprint"}`;
+    }
+    $("jupiterToggle").addEventListener("click", () => {
+      const on = document.body.classList.toggle("jupiter");
+      if (on) { document.body.classList.remove("no-gradient"); localStorage.setItem("deutschTheme", "gradient"); }
+      localStorage.setItem("deutschJupiter", on ? "1" : "0");
+      updateJupiterButton();
+      updateThemeButton();
+    });
     $("themeToggle").addEventListener("click", () => {
+      if (document.body.classList.contains("jupiter")) {
+        document.body.classList.remove("jupiter");
+        localStorage.setItem("deutschJupiter", "0");
+        updateJupiterButton();
+      }
       document.body.classList.toggle("no-gradient");
       localStorage.setItem("deutschTheme", document.body.classList.contains("no-gradient") ? "black" : "gradient");
       updateThemeButton();
@@ -512,6 +1107,7 @@
     document.addEventListener("fullscreenchange", () => {
       $("fullscreenToggle").textContent = document.fullscreenElement ? "⛶ Exit fullscreen" : "⛶ Fullscreen";
     });
+    updateJupiterButton();
     updateThemeButton();
     updateStats();
   </script>
