@@ -86,6 +86,7 @@
     .mode-buttons { display:flex; gap:8px; flex-wrap:wrap; }
     .mode-buttons button { border: 1px solid #b8dfc7; border-radius: 11px; padding: 10px 13px; color: #176344; background: #f1fbf5; font-weight: 750; }
     .mode-buttons button:hover, .mode-buttons button.active { background: #dff5e8; border-color: #69c592; }
+    .mode-buttons button[data-mode="choice"], .mode-buttons button[data-mode="fill"], .mode-buttons button[data-mode="both"] { display: none; }
     .lesson-actions .start { border: 0; border-radius: 13px; padding: 14px 22px; color: white; background: var(--purple); font-weight: 800; }
     .lesson-actions .start:hover { background: var(--purple-dark); }
     .subjects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -139,6 +140,8 @@
     .q-meta { display: flex; justify-content: space-between; align-items: center; color: var(--purple); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
     .q-number { color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 650; }
     .question { font-size: clamp(21px, 3vw, 29px); line-height: 1.28; letter-spacing: -.035em; margin: 22px 0 27px; }
+    .reference-title { font-weight: 800; margin-bottom: 16px; }
+    .chem-reference { display: block; width: 100%; max-height: 620px; object-fit: contain; background: #fff; border: 1px solid #dfe2ec; border-radius: 10px; }
     .question .blank { display: inline-block; min-width: 94px; border-bottom: 3px solid var(--purple); color: var(--purple); text-align: center; }
     .choices { display: flex; flex-wrap: wrap; gap: 9px; }
     .choice { flex: 1 1 20%; min-width: 120px; border: 1px solid #dfe2ec; background: #fff; border-radius: 13px; padding: 13px 12px; color: var(--ink); font-weight: 700; transition: .15s; }
@@ -355,12 +358,12 @@
       </div>
       <h2 class="section-title">Select a subject</h2>
       <div class="subjects">
-        <button class="subject-card" data-subject="german"><span class="subject-emoji">🇩🇪</span><h3>German</h3><p>Präteritum, Lesen & Schreiben, Obwohl / Trotzdem</p><strong>4 quizzes →</strong></button>
+        <button class="subject-card" data-subject="german"><span class="subject-emoji">🇩🇪</span><h3>German</h3><p>Benchmark: Wechselpräpositionen, Haus & Möbel, Lieblingstier, Wenn/als, Redemittel, Präteritum, Obwohl/trotzdem, Lesen & Schreiben</p><strong>8 study quizzes →</strong></button>
         <button class="subject-card" data-subject="creative"><span class="subject-emoji">✏️</span><h3>Creative Writing</h3><p>Pronouns, punctuation, clauses & rhetoric</p><strong>4 quizzes →</strong></button>
         <button class="subject-card" data-subject="english"><span class="subject-emoji">📚</span><h3>English</h3><p>Declaration, A Soldier for the Crown & vocabulary</p><strong>9 quizzes →</strong></button>
         <button class="subject-card" data-subject="benchmark"><span class="subject-emoji">🎯</span><h3>English Benchmark</h3><p>Declaration, Soldier, Lean In, grammar &amp; skills</p><strong>15 quizzes →</strong></button>
         <button class="subject-card" data-subject="physics"><span class="subject-emoji">🌊</span><h3>Physics</h3><p>W7 CW review — waves, tsunamis &amp; interference</p><strong>40 questions →</strong></button>
-        <button class="subject-card" data-subject="chemistry"><span class="subject-emoji">🧪</span><h3>Chemistry</h3><p>W5 HW — Ch15 Sec1 Aqueous Solutions &amp; the Concept of pH</p><strong>21 questions →</strong></button>
+        <button class="subject-card" data-subject="chemistry"><span class="subject-emoji">🧪</span><h3>Chemistry</h3><p>Upcoming quiz: Stoichiometry &amp; Concentration of Solutions</p><strong>2 quiz sections →</strong></button>
       </div>
     </section>
 
@@ -376,7 +379,7 @@
         <button class="back" id="lessonBack">← All subjects</button>
         <div class="lesson-head"><h2 id="lessonTitle">Learn the pattern first</h2><p id="lessonIntro"></p></div>
         <div class="lesson-grid" id="lessonCards"></div>
-        <div class="lesson-actions"><div><span class="hint">Choose your practice style:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button><button data-mode="revision">📝 Revision</button></div></div><button class="start" id="startPractice">Start practice →</button></div>
+        <div class="lesson-actions"><div><span class="hint">Start normally or open Revision:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button><button data-mode="revision">📝 Revision</button></div></div><button class="start" id="startPractice">Start practice →</button></div>
       </div>
     </section>
 
@@ -385,7 +388,7 @@
         <button class="back" id="vocabBack">← All subjects</button>
         <div class="lesson-head"><h2 id="vocabTitle">All Vocabulary Words</h2><p>Every word from your vocabulary quizzes, with its meaning and an example. Study this list before starting the quiz.</p></div>
         <div id="vocabGroups"></div>
-        <div class="lesson-actions"><div><span class="hint">Choose your practice style:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button><button data-mode="revision">📝 Revision</button></div></div><button class="start" id="vocabStartQuiz">Start quiz →</button></div>
+        <div class="lesson-actions"><div><span class="hint">Start normally or open Revision:</span><div class="mode-buttons"><button data-mode="choice">Choose answers</button><button data-mode="fill">Fill boxes</button><button data-mode="both">Both</button><button data-mode="revision">📝 Revision</button></div></div><button class="start" id="vocabStartQuiz">Start quiz →</button></div>
       </div>
     </section>
 
@@ -991,9 +994,126 @@
     ];
     delete BANK.bmJupiterCW;
     delete BANK.cwJupiterClasswork;
+    BANK.germanQuiz2 = [
+      cw("Schreibe die Sätze im Präteritum\nIch muss früh aufstehen",null,"Ich musste früh aufstehen"),
+      cw("Ich __________gestern meiner Mutter helfen.\n a) wollte\n b) will\n c) wollen",["c","a","b"],"a"),
+      cw("Früher __________ mein Bruder jeden Tag Fußball.\n a) spielte\n b) spielt\n c) spielen",["c","a","b"],"a"),
+      cw("Ein Wochenende in Berlin\nLetztes Wochenende fuhr Max mit seiner Familie nach Berlin. Sie hatten viel Spaß und besuchten viele interessante Orte. Am Samstag gingen sie ins Museum und danach aßen sie in einem Restaurant. Max wollte am Abend einen Film sehen, aber er musste zuerst seine Hausaufgaben machen.\nObwohl das Wetter am Sonntag schlecht war, gingen sie in den Park. Es regnete stark. Trotzdem machten sie viele Fotos. Max konnte viele neue Dinge sehen und war sehr glücklich. Am Sonntagabend fuhren sie wieder nach Hause.\nDie Familie besuchte ein Museum.",["True","False"],"True"),
+      cw("Schreibe die Sätze im Präteritum\nWir fahren nach Deutschland.",null,"war fahren nach Deutschland"),
+      cw("Gestern __________ er nicht zur Schule gehen.\n a) kann\n b) konnte\n c) gekonnt",["a","b","c"],"b"),
+      cw("Ich __________ gestern einen interessanten Film.\n a) sehe\n b) sah\n c) gesehen",["c","b","a"],"a"),
+      cw("Wir __________ am Letzten Wochenende unsere Großeltern.\n a) besuchten\n b) besuchen\n c) besucht",["c","b","a"],"a"),
+      cw("Verbinde die Sätze mit Obwohl\nEr war müde. Er ging zur Arbeit.",null,"Er war müde Er geht zur Arbeit"),
+      cw("Lesen – Ein besonderer Urlaub\nIm letzten Sommer machte Karim mit seiner Familie Urlaub in Deutschland. Sie fuhren nach München und besuchten viele interessante Orte. Karim wollte jeden Tag neue Plätze entdecken. Am ersten Tag gingen sie in ein Museum. Obwohl Karim sehr müde war, besuchte er am Nachmittag noch einen großen Park.\nAm nächsten Tag regnete es stark. Trotzdem gingen sie in ein Restaurant und probierten typisch deutsches Essen. Karim konnte einige Wörter auf Deutsch sprechen und bestellte das Essen selbst. Am letzten Tag kauften sie Souvenirs und schrieben Postkarten an ihre Freunde. Der Urlaub war wirklich toll!\nA. Beantworte die Fragen:\n1) Wohin fuhr Karim im letzten Sommer?\n2) Mit wem machte er Urlaub?",null,"1 Im letzten Sommer machte Karim mit seiner Familie Urlaub in Deutschland2 Karim mit seiner Familie Urlaub in Deutschland"),
+      cw("Ein Wochenende in Berlin\nLetztes Wochenende fuhr Max mit seiner Familie nach Berlin. Sie hatten viel Spaß und besuchten viele interessante Orte. Am Samstag gingen sie ins Museum und danach aßen sie in einem Restaurant. Max wollte am Abend einen Film sehen, aber er musste zuerst seine Hausaufgaben machen.\nObwohl das Wetter am Sonntag schlecht war, gingen sie in den Park. Es regnete stark. Trotzdem machten sie viele Fotos. Max konnte viele neue Dinge sehen und war sehr glücklich. Am Sonntagabend fuhren sie wieder nach Hause.\nRichtig oder Falsch?\nMax fuhr nach München.",["True","False"],"False"),
+      cw("Er konnte gestern nicht schwimmen gehen.",["True","False"],"True"),
+      cw("Lesen – Ein besonderer Urlaub\nIm letzten Sommer machte Karim mit seiner Familie Urlaub in Deutschland. Sie fuhren nach München und besuchten viele interessante Orte. Karim wollte jeden Tag neue Plätze entdecken. Am ersten Tag gingen sie in ein Museum. Obwohl Karim sehr müde war, besuchte er am Nachmittag noch einen großen Park.\nAm nächsten Tag regnete es stark. Trotzdem gingen sie in ein Restaurant und probierten typisch deutsches Essen. Karim konnte einige Wörter auf Deutsch sprechen und bestellte das Essen selbst. Am letzten Tag kauften sie Souvenirs und schrieben Postkarten an ihre Freunde. Der Urlaub war wirklich toll!\nRichtig oder Falsch?\nKarim machte Urlaub in Österreich.",["True","False"],"False"),
+      cw("Früher __________ ich jeden Tag Tennis.\n a) spielte\n b) spielen\n c) gespielt",["c","a","b"],"a"),
+      cw("Wir __________ gestern den Film sehr interessant.\n a) fanden\n b) finden\n c) findet",["a","b","c"],"a"),
+      cw("Benutze obwohl und trotzdem.\nIch war müde. Ich machte meine Hausaufgaben.",null,"Ich war obwohl müde . Ich machte meine trotzdem Hausaufgaben"),
+      cw("Verbinde die Sätze mit Obwohl\nEs war kalt. Die Kinder spielten draußen.",null,"Es war Obwohl kalt . Die Kinder spielten draußen"),
+      cw("Gestern __________ ich meine Oma.\n a) besuche\n b) besuchte\n c) besucht",["c","a","b"],"b"),
+      cw("Sie __________ sehr gut schwimmen.\n a) konnte\n b) kann\n c) gekonnt",["c","b","a"],"a"),
+      cw("Benutze obwohl und trotzdem.\nEs war kalt. Wir gingen schwimmen.",null,"Es war obwohl kalt. Wir gingen trotzdem schwimmen")
+    ];
+    // Correct keys checked against German grammar, not the student's score.
+    BANK.germanQuiz2[4].answer = "Wir fuhren nach Deutschland.";
+    BANK.germanQuiz2[6].answer = "b";
+    BANK.germanQuiz2[8].answer = "Obwohl er müde war, ging er zur Arbeit.";
+    BANK.germanQuiz2[9].answer = "Nach München; mit seiner Familie.";
+    BANK.germanQuiz2[14].answer = "a";
+    BANK.germanQuiz2[15].answer = "Obwohl ich müde war, machte ich trotzdem meine Hausaufgaben.";
+    BANK.germanQuiz2[16].answer = "Obwohl es kalt war, spielten die Kinder draußen.";
+    BANK.germanQuiz2[19].answer = "Obwohl es kalt war, gingen wir trotzdem schwimmen.";
+    BANK.germanBenchmark = BANK.germanQuiz2;
+    BANK.germanWechsel = [
+      cw("Wo ist das Buch? Es liegt ___ Tisch.",["auf dem","auf den","in die","an die"],"auf dem"),
+      cw("Wohin legst du das Buch? Ich lege es ___ Tisch.",["auf dem","auf den","in der","an der"],"auf den"),
+      cw("Die Lampe hängt ___ Decke.",["an die","an der","auf den","in die"],"an der"),
+      cw("Ich stelle die Tasche ___ Stuhl.",["auf den","auf dem","in der","an der"],"auf den"),
+      cw("Das Bild hängt ___ Wand.",["an die","an der","auf den","in den"],"an der"),
+      cw("Wir gehen ___ Küche.",["in der","in die","auf dem","an der"],"in die"),
+      cw("Wir sind ___ Küche.",["in die","in der","auf die","an den"],"in der"),
+      cw("Der Hund läuft ___ Garten.",["in dem","in den","an der","auf dem"],"in den"),
+      cw("Das Fahrrad steht ___ Garage.",["in die","in der","auf den","an die"],"in der"),
+      cw("Ich hänge das Poster ___ Wand.",["an der","an die","auf dem","in der"],"an die")
+    ];
+    BANK.germanHaus = [
+      cw("Where is the bed? Das Bett ist ___ Schlafzimmer.",["im","in die","auf den","an der"],"im"),
+      cw("The kitchen is die ___.",["Küche","Tisch","Stuhl","Schrank"],"Küche"),
+      cw("Der ___ ist in der Küche. (refrigerator)",["Kühlschrank","Teppich","Bett","Sofa"],"Kühlschrank"),
+      cw("Die ___ ist im Wohnzimmer. (couch)",["Lampe","Sofa","Tür","Wand"],"Sofa"),
+      cw("The table is der ___.",["Stuhl","Tisch","Schrank","Boden"],"Tisch"),
+      cw("Das ___ steht im Schlafzimmer. (bed)",["Bett","Fenster","Teppich","Bild"],"Bett"),
+      cw("Die Bücher stehen im ___. (shelf/bookcase)",["Regal","Bett","Sofa","Kühlschrank"],"Regal"),
+      cw("Das Auto steht in der ___.",["Garage","Küche","Lampe","Decke"],"Garage"),
+      cw("Die ___ öffnet und schließt den Raum. (door)",["Wand","Tür","Decke","Treppe"],"Tür"),
+      cw("Der Teppich liegt auf dem ___. (floor)",["Boden","Fenster","Schrank","Stuhl"],"Boden")
+    ];
+    BANK.germanTier = [
+      cw("Mein Lieblingstier ist ein ___. (small dog)",["kleiner Hund","kleine Hund","kleines Hund","kleinen Hund"],"kleiner Hund"),
+      cw("Meine Katze ist ___. (small)",["klein","kleine","kleiner","kleines"],"klein"),
+      cw("Der Elefant ist ___. (big)",["groß","große","großer","großen"],"groß"),
+      cw("Ein Hund hat vier ___. (legs)",["Beine","Flügel","Federn","Schuppen"],"Beine"),
+      cw("Der Vogel kann ___.",["fliegen","schwimmen","lesen","kochen"],"fliegen"),
+      cw("Die Fische leben im ___.",["Wasser","Himmel","Baum","Haus"],"Wasser"),
+      cw("Mein Lieblingstier ist die Katze, weil sie ___.",["süß ist","süß sind","süße ist","süßen sind"],"süß ist"),
+      cw("Der Löwe ist ein ___.",["Raubtier","Möbel","Redemittel","Zimmer"],"Raubtier"),
+      cw("Das Kaninchen hat lange ___.",["Ohren","Flügel","Zähne","Hufe"],"Ohren"),
+      cw("Beschreibe dein Tier: Mein Hund ist klein und ___.",["braun","braune","brauner","braunen"],"braun")
+    ];
+    BANK.germanWennAls = [
+      cw("___ ich klein war, spielte ich jeden Tag.",["Wenn","Als","Obwohl","Trotzdem"],"Als"),
+      cw("___ ich Zeit habe, lerne ich Deutsch.",["Als","Wenn","Obwohl","Trotzdem"],"Wenn"),
+      cw("Ich rufe dich an, ___ ich zu Hause bin.",["als","wenn","obwohl","trotzdem"],"wenn"),
+      cw("___ wir gestern ankamen, regnete es.",["Wenn","Als","Trotzdem","Oder"],"Als"),
+      cw("Use ___ for a repeated condition in the present.",["als","wenn","obwohl","weil"],"wenn"),
+      cw("Use ___ for a single event in the past.",["wenn","als","trotzdem","und"],"als"),
+      cw("___ es kalt ist, trage ich eine Jacke.",["Als","Wenn","Obwohl","Denn"],"Wenn"),
+      cw("___ sie zehn Jahre alt war, wohnte sie in Berlin.",["Wenn","Als","Trotzdem","Oder"],"Als"),
+      cw("Wenn ich Hunger ___, esse ich.",["habe","hatte","sein","war"],"habe"),
+      cw("Als ich nach Hause kam, ___ ich meine Hausaufgaben.",["machte","machen","mache","gemacht"],"machte")
+    ];
+    BANK.germanRedemittel = [
+      cw("How do you say “In my opinion”?",["Meiner Meinung nach","Ich bin müde","Bis morgen","Keine Ahnung"],"Meiner Meinung nach"),
+      cw("Complete: Ich denke, ___ Deutsch wichtig ist.",["dass","wenn","als","obwohl"],"dass"),
+      cw("How do you agree?",["Ich stimme zu.","Ich stimme nicht.","Wie spät ist es?","Gute Nacht."],"Ich stimme zu."),
+      cw("How do you disagree politely?",["Ich sehe das anders.","Ich heiße Omar.","Ich bin zu Hause.","Das ist ein Tisch."],"Ich sehe das anders."),
+      cw("How do you ask someone to repeat?",["Kannst du das bitte wiederholen?","Wo ist der Tisch?","Ich habe Hunger.","Bis bald."],"Kannst du das bitte wiederholen?"),
+      cw("Complete: Zum Beispiel ___ ich gern Fußball.",["spiele","spielt","spielen","gespielt"],"spiele"),
+      cw("Which phrase gives a reason?",["weil","zum Beispiel","meiner Meinung nach","aber"],"weil"),
+      cw("Which connector means “but”?",["aber","und","oder","deshalb"],"aber"),
+      cw("How do you end a formal opinion?",["Vielen Dank für Ihre Aufmerksamkeit.","Ich bin elf.","Das ist blau.","Ich wohne hier."],"Vielen Dank für Ihre Aufmerksamkeit."),
+      cw("Complete: Ich bin dafür, ___ es praktisch ist.",["weil","aber","oder","wenn"],"weil")
+    ];
+    BANK.praeteritum = BANK.praeteritum.concat(BANK.germanQuiz2.slice(1, 3),BANK.germanQuiz2.slice(5, 9),BANK.germanQuiz2.slice(13, 15),BANK.germanQuiz2.slice(17, 19));
+    BANK.connectors = BANK.connectors.concat(BANK.germanQuiz2.slice(8, 9),BANK.germanQuiz2.slice(15, 17),BANK.germanQuiz2.slice(19, 20));
+    BANK.reading = BANK.reading.concat(BANK.germanQuiz2.slice(3, 5),BANK.germanQuiz2.slice(9, 13));
+    const molarMassSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+      <rect width="1200" height="760" fill="white"/><rect width="1200" height="76" fill="#145a86"/>
+      <text x="600" y="49" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="white">Molar Masses of Common Elements</text>
+      <text x="35" y="112" font-family="Arial" font-size="20" fill="#333">Use these values in stoichiometry and concentration calculations (g/mol).</text>
+      <g font-family="Arial" font-size="25" text-anchor="middle" stroke="#52748a">
+        <g fill="#d9edf7"><rect x="30" y="145" width="170" height="105"/><rect x="210" y="145" width="170" height="105"/><rect x="390" y="145" width="170" height="105"/><rect x="570" y="145" width="170" height="105"/><rect x="750" y="145" width="170" height="105"/><rect x="930" y="145" width="170" height="105"/></g>
+        <g fill="#e6f4dc"><rect x="30" y="270" width="170" height="105"/><rect x="210" y="270" width="170" height="105"/><rect x="390" y="270" width="170" height="105"/><rect x="570" y="270" width="170" height="105"/><rect x="750" y="270" width="170" height="105"/><rect x="930" y="270" width="170" height="105"/></g>
+        <g fill="#eee2f5"><rect x="30" y="395" width="170" height="105"/><rect x="210" y="395" width="170" height="105"/><rect x="390" y="395" width="170" height="105"/><rect x="570" y="395" width="170" height="105"/><rect x="750" y="395" width="170" height="105"/><rect x="930" y="395" width="170" height="105"/></g>
+        <g fill="#fff0d8"><rect x="30" y="520" width="170" height="105"/><rect x="210" y="520" width="170" height="105"/><rect x="390" y="520" width="170" height="105"/><rect x="570" y="520" width="170" height="105"/><rect x="750" y="520" width="170" height="105"/><rect x="930" y="520" width="170" height="105"/></g>
+      </g>
+      <g font-family="Arial" text-anchor="middle" fill="#17324d"><g font-size="30" font-weight="bold">
+        <text x="115" y="185">H</text><text x="295" y="185">C</text><text x="475" y="185">N</text><text x="655" y="185">O</text><text x="835" y="185">Na</text><text x="1015" y="185">Cl</text>
+        <text x="115" y="310">Mg</text><text x="295" y="310">Al</text><text x="475" y="310">Ca</text><text x="655" y="310">Fe</text><text x="835" y="310">Cu</text><text x="1015" y="310">Zn</text>
+        <text x="115" y="435">K</text><text x="295" y="435">S</text><text x="475" y="435">P</text><text x="655" y="435">Si</text><text x="835" y="435">Ag</text><text x="1015" y="435">I</text>
+        <text x="115" y="560">Li</text><text x="295" y="560">Br</text><text x="475" y="560">Ba</text><text x="655" y="560">Pb</text><text x="835" y="560">Hg</text><text x="1015" y="560">Au</text>
+      </g><g font-size="22"><text x="115" y="225">1.008</text><text x="295" y="225">12.01</text><text x="475" y="225">14.01</text><text x="655" y="225">16.00</text><text x="835" y="225">22.99</text><text x="1015" y="225">35.45</text><text x="115" y="350">24.31</text><text x="295" y="350">26.98</text><text x="475" y="350">40.08</text><text x="655" y="350">55.85</text><text x="835" y="350">63.55</text><text x="1015" y="350">65.38</text><text x="115" y="475">39.10</text><text x="295" y="475">32.06</text><text x="475" y="475">30.97</text><text x="655" y="475">28.09</text><text x="835" y="475">107.87</text><text x="1015" y="475">126.90</text><text x="115" y="600">6.94</text><text x="295" y="600">79.90</text><text x="475" y="600">137.33</text><text x="655" y="600">207.2</text><text x="835" y="600">200.59</text><text x="1015" y="600">196.97</text></g></g>
+      <text x="600" y="685" text-anchor="middle" font-family="Arial" font-size="22" fill="#333">Molar mass = grams per mole (g/mol). This chart lists one atom.</text>
+      <text x="600" y="720" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#b14c20">Important: O = 16.00, but O₂ = 2 × 16.00 = 32.00 g/mol. Always multiply by the subscript.</text>
+    </svg>`;
+    const molarMassReference = {q:"Molar Mass Reference — study this chart before answering",referenceOnly:true,image:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(molarMassSvg),answer:"",explain:"Use the chart as a reference. Press Next when you are ready; there is nothing to answer on this page."};
+    BANK.chemPods.unshift({...molarMassReference});
+    BANK.chemWork.unshift({...molarMassReference});
     const $ = id => document.getElementById(id);
-    let topic = "", mode = "choice", questions = [], index = 0, score = 0, answered = false, selected = null, scored = new Set(), done = new Set();
-    const labels = {praeteritum:"Präteritum", reading:"Schreiben & Lesen", connectors:"Obwohl / Trotzdem", mixed:"Mixed Sprint", pronouns:"Pronoun–Antecedent Agreement", punctuation:"Commas, Colons & Semicolons", clauses:"Essential & Non-essential Clauses", rhetoric:"Rhetorical Strategies in Ads", doiVocab:"Declaration of Independence — Vocabulary", doiRead1:"Declaration of Independence — Part 1", doiRead2:"Declaration of Independence — Final Paragraphs", soldierVocab:"A Soldier for the Crown — Vocabulary", soldierRead1:"A Soldier for the Crown — Part 1", soldierRead2:"A Soldier for the Crown — Part 2", leanInVocab:"Letter to John Adams / Lean In — Vocabulary", leanInAnalysis1:"Letter to John Adams / Lean In — Analysis1", allVocab:"All Vocabulary", allReading:"All Reading Questions", physicsW7:"Physics — W7 CW review", chemW5:"Chemistry — W5 HW Ch15 Sec1",semicolons:"Semicolons — Extra Practice",cwJupiterClasswork:"Creative Writing — Exact Jupiter Classwork",bmDecl:"English Benchmark — Declaration of Independence",bmSoldier:"English Benchmark — A Soldier for the Crown",bmAdams:"English Benchmark — Letter to John Adams / Lean In",bmGramPronoun:"English Benchmark — Pronoun-Antecedent Agreement",bmGramPunct:"English Benchmark — Commas, Colons & Semicolons",bmGramClauses:"English Benchmark — Essential & Non-essential Clauses",bmSkillParaphrase:"English Benchmark — Paraphrasing & Plagiarism",bmSkillPurpose:"English Benchmark — Author Purpose & Tone",bmSkillPlot:"English Benchmark — Short Story Plot Elements",bmSkillPOV:"English Benchmark — Analyze Point of View",bmSkillAppeals:"English Benchmark — Persuasive Appeals",bmSkillDevices:"English Benchmark — Rhetorical Devices",bmShortStory:"English Benchmark — Creative Writing: Short Story",bmLeanInAnalysis1:"English Benchmark — Letter to John Adams / Lean In (Analysis1)",bmJupiterCW:"English Benchmark — Exact Jupiter Classwork",bmAll:"English Benchmark — Full Review",physicsFinal:"Physics — Final Review",chemPods:"Chemistry — Materials Pods Quiz",chemWork:"Chemistry — Show Your Work & Drawing Help"};
+    let topic = "", mode = "choice", questions = [], index = 0, score = 0, answered = false, selected = null, scored = new Set(), done = new Set(), answerResults = new Map();
+    const labels = {praeteritum:"Präteritum — Regular, Irregular & Modal Verbs", reading:"Schreiben & Lesen — Reading Comprehension", connectors:"Obwohl & Trotzdem", mixed:"Mixed Sprint", germanQuiz2:"German — W7 Quiz 2 (Exact Jupiter)", germanBenchmark:"German — G11 Benchmark Study Guide", germanWechsel:"Wechselpräpositionen und Verben", germanHaus:"Haus und Möbel", germanTier:"Lieblingstier — groß / klein", germanWennAls:"Wenn und als", germanRedemittel:"Redemittel", pronouns:"Pronoun–Antecedent Agreement", punctuation:"Commas, Colons & Semicolons", clauses:"Essential & Non-essential Clauses", rhetoric:"Rhetorical Strategies in Ads", doiVocab:"Declaration of Independence — Vocabulary", doiRead1:"Declaration of Independence — Part 1", doiRead2:"Declaration: Final Paragraphs", soldierVocab:"A Soldier for the Crown — Vocabulary", soldierRead1:"A Soldier for the Crown — Part 1", soldierRead2:"A Soldier for the Crown — Part 2", leanInVocab:"Letter to John Adams / Lean In — Vocabulary", leanInAnalysis1:"Letter to John Adams / Lean In — Analysis1", allVocab:"All Vocabulary", allReading:"All Reading Questions", physicsW7:"Physics — W7 CW review", chemW5:"Chemistry — W5 HW Ch15 Sec1",semicolons:"Semicolons — Extra Practice",cwJupiterClasswork:"Creative Writing — Exact Jupiter Classwork",bmDecl:"English Benchmark — Declaration of Independence",bmSoldier:"English Benchmark — A Soldier for the Crown",bmAdams:"English Benchmark — Letter to John Adams / Lean In",bmGramPronoun:"English Benchmark — Pronoun-Antecedent Agreement",bmGramPunct:"English Benchmark — Commas, Colons & Semicolons",bmGramClauses:"English Benchmark — Essential & Non-essential Clauses",bmSkillParaphrase:"English Benchmark — Paraphrasing & Plagiarism",bmSkillPurpose:"English Benchmark — Author Purpose & Tone",bmSkillPlot:"English Benchmark — Short Story Plot Elements",bmSkillPOV:"English Benchmark — Analyze Point of View",bmSkillAppeals:"English Benchmark — Persuasive Appeals",bmSkillDevices:"English Benchmark — Rhetorical Devices",bmShortStory:"English Benchmark — Creative Writing: Short Story",bmLeanInAnalysis1:"English Benchmark — Letter to John Adams / Lean In (Analysis1)",bmJupiterCW:"English Benchmark — Exact Jupiter Classwork",bmAll:"English Benchmark — Full Review",physicsFinal:"Physics — Final Review",chemPods:"Chemistry — Stoichiometry & Concentration — Choose",chemWork:"Chemistry — Stoichiometry & Concentration — Show Work"};
     const LESSONS = {
       praeteritum: {
         intro:"Präteritum is the simple past. First find the subject (ich, du, er, wir…), then choose the correct past verb form.",
@@ -1104,6 +1224,29 @@
           ["4. Convert back and label","Change moles to grams, liters, or particles and include units. For drawings, label particles, arrows, and axes.","<span class='rule'>mass = n x M</span>"],
           ["5. Check the reason","End with a 'Why:' sentence that states the chemistry principle you used.","<div class='example'>Why: conservation of mass makes coefficients a mole ratio.</div>"]
         ]
+      },
+      germanQuiz2: {
+        intro:"This review follows the exact style of the Jupiter W7 Quiz 2: Präteritum blanks, multiple-choice verb forms, reading True/False, and sentence-building with obwohl/trotzdem.",
+        cards:[
+          ["1. Präteritum verb forms","For regular verbs, use the past stem and endings: ich spielte, du spieltest, er spielte. Learn the irregular forms separately: fahren → fuhr, sehen → sah, finden → fand.","<div class='example'>Ich muss → Ich <b>musste</b>. Wir fahren → Wir <b>fuhren</b>.</div>"],
+          ["2. Modal verbs","In the Präteritum, common modal forms are: können → konnte, müssen → musste, wollen → wollte. Match the subject and meaning before choosing.","<span class='rule'>kann → konnte · muss → musste · will → wollte</span>"],
+          ["3. Obwohl and trotzdem","With obwohl, put the verb at the end of the subordinate clause: Obwohl es kalt war, spielten die Kinder. Trotzdem begins a main clause, so the verb stays in position 2.","<div class='example'>Obwohl ich müde <b>war</b>, machte ich Hausaufgaben.<br>Ich war müde; trotzdem <b>machte</b> ich Hausaufgaben.</div>"],
+          ["4. Reading questions","For True/False, find the exact sentence in the passage. Do not use what sounds reasonable—match the names, places, and actions.","<span class='rule'>Text evidence first, then True or False.</span>"],
+          ["5. Fill-in strategy","Rewrite the whole sentence in the answer box. Check the subject, tense, and word order before submitting.","<div class='example'>Wir fahren nach Deutschland. → Wir <b>fuhren</b> nach Deutschland.</div>"]
+        ]
+      },
+      germanBenchmark: {
+        intro:"G11 German Benchmark study guide based on the announcement. Learn the pattern first, then practise with the exact Jupiter-style W7 Quiz 2 questions.",
+        cards:[
+          ["1. Wechselpräpositionen und Verben","Learn whether the verb shows location or movement. Wo? usually takes dative; wohin? usually takes accusative. Memorize common verb-preposition combinations from classwork.","<div class='example'>Ich bin <b>in der</b> Küche. Ich gehe <b>in die</b> Küche.</div>"],
+          ["2. Haus und Möbel","Study the room and furniture vocabulary, including article and plural. Learn each noun with der, die, or das rather than memorizing the English word alone.","<span class='rule'>der Tisch · die Tür · das Bett</span>"],
+          ["3. Lieblingstier — groß / klein","Be ready to describe an animal with size, color, body parts, and preference. Adjectives must match the sentence and the noun.","<div class='example'>Mein Lieblingstier ist ein <b>kleiner</b> Hund. Er ist <b>groß</b> und braun.</div>"],
+          ["4. Wenn und als","Use <b>als</b> for a one-time event in the past; use <b>wenn</b> for repeated events, conditions, or the present/future. In a subordinate clause, the verb goes to the end.","<div class='example'><b>Als</b> ich klein war … · <b>Wenn</b> ich Zeit habe …</div>"],
+          ["5. Redemittel","Memorize useful phrases for speaking and writing: giving an opinion, agreeing, disagreeing, asking for clarification, and connecting ideas.","<span class='rule'>Ich denke, dass … · Meiner Meinung nach … · Ich stimme zu.</span>"],
+          ["6. Präteritum","Review regular, irregular, and modal verbs. Find the subject first, then choose the correct past form.","<div class='example'>spielen → <b>spielte</b>; fahren → <b>fuhr</b>; können → <b>konnte</b></div>"],
+          ["7. Obwohl und trotzdem","With obwohl, the conjugated verb goes at the end. Trotzdem starts a main clause, so the verb stays in second position.","<div class='example'><b>Obwohl</b> es regnete, ging ich hinaus. Es regnete; <b>trotzdem ging</b> ich hinaus.</div>"],
+          ["8. Schreiben und Lesen","For reading, underline names, places, times, and actions before answering. For writing, answer every part, use the requested tense, and check verb position.","<span class='rule'>Read → find evidence → answer completely → check grammar.</span>"]
+        ]
       }
     };
     const LESSON_EXAMPLES = {
@@ -1152,22 +1295,23 @@
         return;
       }
       questions = all.map(x => ({...x}));
-      index = 0; score = 0; scored = new Set(); done = new Set(); show("quizView"); $("topicLabel").textContent = labels[topic]; render();
+      index = 0; score = 0; scored = new Set(); done = new Set(); answerResults = new Map(); show("quizView"); $("topicLabel").textContent = labels[topic]; render();
     }
     function hasChoices(item) { return Array.isArray(item.choices) && item.choices.length > 0; }
     function render() {
-      const item = questions[index]; answered = false; selected = null;
+      const item = questions[index]; answered = answerResults.has(index); selected = null;
       $("qNumber").textContent = `${index + 1} / ${questions.length}`;
       $("podPage").textContent = `p. ${index + 1} of ${questions.length}`;
       // Chemistry keeps Jupiter's original response type: choice items only show
       // choices, and fill-in items only show the textbox, regardless of the
       // site's general mode selector.
-      const chemistryNativeType = /^chem/.test(topic);
-      const showChoice = chemistryNativeType ? hasChoices(item) : (mode === "choice" || mode === "both") && hasChoices(item);
-      const showFill = chemistryNativeType ? !hasChoices(item) : (mode === "fill" || mode === "both" || !showChoice);
-      $("typeLabel").textContent = (showChoice && showFill) ? "Choose or type your answer" : (showChoice ? "Choose an answer" : "Type the answer");
+      const showChoice = !item.referenceOnly && hasChoices(item);
+      const showFill = !item.referenceOnly && !showChoice;
+      $("typeLabel").textContent = item.referenceOnly ? "Study reference" : (showChoice ? "Choose an answer" : "Type the answer");
       $("progress").style.width = `${((index + 1) / questions.length) * 100}%`;
-      $("question").innerHTML = item.q.replace("___", '<span class="blank">___</span>');
+      $("question").innerHTML = item.referenceOnly
+        ? `<div class="reference-title">${item.q}</div><img class="chem-reference" src="${item.image}" alt="Molar masses of the elements reference chart">`
+        : item.q.replace("___", '<span class="blank">___</span>');
       const area = $("answerArea"); area.innerHTML = "";
       if (showChoice) {
         const choices = [...item.choices].sort(() => Math.random() - .5);
@@ -1183,7 +1327,15 @@
         if (!showChoice) $("fillInput").focus();
       }
       area.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => checkChoice(btn, item)));
-      $("feedback").className = "feedback"; $("nextBtn").className = "next show";
+      const saved = answerResults.get(index);
+      if (saved) {
+        $("feedbackTitle").textContent = saved.title;
+        $("explanation").innerHTML = saved.html;
+        $("feedback").className = `feedback show ${saved.correct ? "good" : "bad"}`;
+        document.querySelectorAll(".choice").forEach(b => b.disabled = true);
+        const savedInput = $("fillInput"); if (savedInput) { savedInput.disabled = true; $("submitBtn").disabled = true; }
+      } else $("feedback").className = "feedback";
+      $("nextBtn").className = "next show";
       $("podPrev").disabled = index === 0;
       $("podNext").disabled = false;
     }
@@ -1206,6 +1358,7 @@
       $("explanation").innerHTML = (grouped.length > 0 && (grouped.length > 1 || hasStepLabels))
         ? "<div class='rev-steps'>" + grouped.map(g => "<div class='rev-step'><div class='rev-step-label'>" + g.label + "</div><div class='rev-step-body'>" + g.body + "</div></div>").join("") + "</div>"
         : " " + item.explain;
+      answerResults.set(index, {correct, title:$("feedbackTitle").textContent, html:$("explanation").innerHTML});
       $("feedback").className = `feedback show ${correct ? "good" : "bad"}`;
       $("nextBtn").className = "next show"; $("progress").style.width = `${((index + 1) / questions.length) * 100}%`;
       $("podNext").disabled = false;
@@ -1300,7 +1453,7 @@
       $("vocabStartQuiz").textContent = mode === "revision" ? "Open revision →" : `Start ${BANK[which].length}-question quiz →`;
       show("vocabView");
     }
-    const NO_LESSON = new Set(["doiRead1","doiRead2","soldierRead1","soldierRead2","allReading","physicsW7","chemW5","physicsFinal","chemPods"]);
+    const NO_LESSON = new Set(["doiRead1","doiRead2","soldierRead1","soldierRead2","allReading","physicsW7","chemW5","physicsFinal","chemPods","chemWork"]);
     function openLesson(which) {
       if (VOCAB_TOPIC_GROUPS.hasOwnProperty(which)) return openVocabList(which);
       topic = which; mode = "choice"; setModeButtons();
@@ -1330,18 +1483,25 @@
       show("lessonView");
     }
     const SUBJECT_TOPICS = {
-      german: ["praeteritum","reading","connectors","mixed"],
+      german: ["germanWechsel","germanHaus","germanTier","germanWennAls","germanRedemittel","praeteritum","connectors","reading"],
       creative: ["pronouns","punctuation","clauses","rhetoric","semicolons"],
       english: ["doiVocab","doiRead1","doiRead2","soldierVocab","soldierRead1","soldierRead2","leanInVocab","leanInAnalysis1","allVocab","allReading"],
       benchmark: ["bmDecl","bmSoldier","bmAdams","bmLeanInAnalysis1","bmGramPronoun","bmGramPunct","bmGramClauses","bmSkillParaphrase","bmSkillPurpose","bmSkillPlot","bmSkillPOV","bmSkillAppeals","bmSkillDevices","bmShortStory","bmAll"],
       physics: ["physicsW7","physicsFinal"],
-      chemistry: ["chemW5","chemPods","chemWork"]
+      chemistry: ["chemPods","chemWork"]
     };
     const TOPIC_BUTTONS = {
       praeteritum:["⏳","Präteritum","Regular, irregular & modal verbs","12 questions →"],
       reading:["📖","Schreiben & Lesen","Understand texts and write clearly","10 questions →"],
       connectors:["🧩","Obwohl / Trotzdem","Connect ideas with confidence","10 questions →"],
       mixed:["⚡","Mixed Sprint","A little bit of everything","12 questions →"],
+      germanQuiz2:["📝","W7 Quiz 2 — Exact Jupiter","Präteritum, reading & Obwohl/Trotzdem","20 questions →"],
+      germanBenchmark:["📚","G11 Benchmark Study Guide","All eight announced German benchmark topics","20 practice questions →"],
+      germanWechsel:["📍","Wechselpräpositionen und Verben","Wo/wohin, location and movement","10 questions →"],
+      germanHaus:["🏠","Haus und Möbel","Rooms, furniture and articles","10 questions →"],
+      germanTier:["🐾","Lieblingstier — groß / klein","Describe animals and size","10 questions →"],
+      germanWennAls:["⏳","Wenn und als","Repeated conditions and one-time past events","10 questions →"],
+      germanRedemittel:["💬","Redemittel","Useful speaking and writing phrases","10 questions →"],
       pronouns:["👥","Pronoun Agreement","Match pronouns with their antecedents","50 questions →"],
       punctuation:["✍️","Commas, Colons & Semicolons","Choose the punctuation that fits","50 questions →"],
       clauses:["🔎","Essential Clauses","Essential and non-essential clauses","50 questions →"],
@@ -1377,8 +1537,8 @@
       cwJupiterClasswork:["📘","Jupiter Classwork — Exact Review","Creative Writing classwork questions copied from Jupiter",""],
       bmAll:["🧠","English Benchmark — Full Review","Every English Benchmark question mixed together",""],
       physicsFinal:["🌊","Final Review","W7 P review — waves, tsunamis, sound & interference","258 questions →"],
-      chemPods:["🧪","Materials Pods Quiz","Stoichiometry, concentration & solutions from Materials","73 questions →"],
-      chemWork:["📝","Show Your Work & Drawing Help","Step-by-step calculations with worked solutions","25 questions →"]
+      chemPods:["🧪","Stoichiometry & Concentration — Choose","Multiple-choice questions from Materials classwork","73 questions →"],
+      chemWork:["📝","Stoichiometry & Concentration — Show Work","Calculations and drawing/show-your-work questions","25 questions →"]
     };
     function openSubject(which) {
       $("subjectLabel").textContent = which[0].toUpperCase() + which.slice(1);
